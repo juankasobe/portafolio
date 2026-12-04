@@ -46,15 +46,20 @@ body::before {
   mask-image: linear-gradient(to bottom, #000, transparent 88%);
 }
 
+img,
+svg {
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+}
+
 button,
 a,
 input,
 textarea {
   font: inherit;
-}
-
-nav {
-  cursor: pointer;
 }
 
 section,
@@ -71,6 +76,7 @@ h4,
 h5,
 h6,
 p {
+  margin-top: 0;
   letter-spacing: 0;
 }
 
@@ -142,12 +148,8 @@ button:focus-visible {
   background: rgba(217, 164, 65, 0.14);
 }
 
-.linea-final,
-.linea {
-  border-top: 1px solid var(--line);
-}
-
 .card {
+  overflow: hidden;
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -157,6 +159,7 @@ button:focus-visible {
 }
 
 .card-header {
+  margin: 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -165,8 +168,8 @@ button:focus-visible {
 }
 
 .text-bg-secondary {
-  color: var(--ink) !important;
-  background: rgba(217, 164, 65, 0.16) !important;
+  color: var(--ink);
+  background: rgba(217, 164, 65, 0.16);
 }
 
 .card-hover {
@@ -192,5 +195,21 @@ button:focus-visible {
 
   p {
     line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .icono,
+  .card-hover {
+    transition: none;
+  }
+
+  .card-hover:hover,
+  .card-hover:focus-within {
+    transform: none;
   }
 }

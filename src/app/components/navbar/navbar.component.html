@@ -1,11 +1,11 @@
-<nav [ngClass]="{'navbar-hidden': !navbarVisible, 'navbar-shown': navbarVisible}" class="navbar navbar-expand-md px-3 px-md-4 fixed-top">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#home" (click)="onClick('home', $event)"><img src="selfie2.png" alt="Foto de Juan Soberón" class="icoSelfie me-2" /> Juan Soberón</a>
+<nav [class.navbar-hidden]="!navbarVisible" [class.navbar-shown]="navbarVisible" class="navbar">
+    <div class="navbar-inner">
+        <a class="navbar-brand" href="#home" (click)="onClick('home', $event)"><img src="selfie2.png" alt="Foto de Juan Soberón" class="icoSelfie" /> Juan Soberón</a>
         <button class="navbar-toggler" type="button" (click)="toggleMenu()"
             aria-controls="navbarNav" [attr.aria-expanded]="menuOpen" aria-label="Abrir navegación">
-            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
-        <div class="navbar-collapse flex-row-reverse" [ngClass]="{'collapse': !menuOpen}" id="navbarNav">
+        <div class="navbar-collapse" [class.collapse]="!menuOpen" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item">
                     <a class="nav-link" href="#home" (click)="onClick('home', $event)">Inicio</a>

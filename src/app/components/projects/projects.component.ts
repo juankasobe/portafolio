@@ -1,40 +1,30 @@
 import {
   AfterViewInit,
-  afterNextRender,
   Component,
   ElementRef,
-  inject,
-  Injector,
   QueryList,
   ViewChild,
   ViewChildren,
 } from '@angular/core';
-import { PortfolioProject, projectsContent } from '../../content/portfolio-content';
+import { projectsContent } from '../../content/portfolio-content';
+import { ProjectLightboxComponent } from './project-lightbox/project-lightbox.component';
 
 @Component({
   selector: 'app-projects',
-  imports: [],
+  imports: [ProjectLightboxComponent],
   templateUrl: './projects.component.html',
-  styleUrl: './projects.component.scss'
+  styleUrl: './projects.component.scss',
 })
 export class ProjectsComponent implements AfterViewInit {
   protected readonly projects = projectsContent;
   protected currentProjectIndex = 0;
   protected carouselAtEnd = false;
-  protected activeProject?: PortfolioProject;
-  protected activeImageIndex = 0;
-
-  private readonly injector = inject(Injector);
-  private activeImageTrigger?: HTMLButtonElement;
 
   @ViewChild('projectsCarousel')
   private projectsCarousel?: ElementRef<HTMLElement>;
 
   @ViewChildren('projectSlide')
   private projectSlides?: QueryList<ElementRef<HTMLElement>>;
-
-  @ViewChild('lightboxDialog')
-  private lightboxDialog?: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
     this.updateCurrentProject();
@@ -79,80 +69,6 @@ export class ProjectsComponent implements AfterViewInit {
 
     event.preventDefault();
     this.moveProject(direction);
-  }
-
-  protected get activeImage() {
-    return this.activeProject?.images[this.activeImageIndex];
-  }
-
-  protected openLightbox(
-    project: PortfolioProject,
-    imageIndex: number,
-    trigger: HTMLButtonElement
-  ): void {
-    if (!project.images[imageIndex]) {
-      return;
-    }
-
-    this.activeProject = project;
-    this.activeImageIndex = imageIndex;
-    this.activeImageTrigger = trigger;
-
-    afterNextRender(
-      () => this.lightboxDialog?.nativeElement.focus(),
-      { injector: this.injector }
-    );
-  }
-
-  protected closeLightbox(): void {
-    const trigger = this.activeImageTrigger;
-
-    this.activeProject = undefined;
-    this.activeImageIndex = 0;
-    this.activeImageTrigger = undefined;
-    trigger?.focus();
-  }
-
-  protected closeLightboxFromBackdrop(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.closeLightbox();
-    }
-  }
-
-  protected moveLightboxImage(direction: -1 | 1): void {
-    const project = this.activeProject;
-    if (!project) {
-      return;
-    }
-
-    const targetIndex = this.activeImageIndex + direction;
-    if (targetIndex < 0 || targetIndex >= project.images.length) {
-      return;
-    }
-
-    this.activeImageIndex = targetIndex;
-  }
-
-  protected onLightboxKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.closeLightbox();
-      return;
-    }
-
-    let direction: -1 | 1 | undefined;
-    if (event.key === 'ArrowLeft') {
-      direction = -1;
-    } else if (event.key === 'ArrowRight') {
-      direction = 1;
-    }
-
-    if (direction === undefined) {
-      return;
-    }
-
-    event.preventDefault();
-    this.moveLightboxImage(direction);
   }
 
   protected updateCurrentProject(): void {

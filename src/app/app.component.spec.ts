@@ -14,6 +14,11 @@ describe('AppComponent', () => {
     return { fixture, compiled: fixture.nativeElement as HTMLElement };
   };
 
+  const waitForDialogClose = (dialog: HTMLDialogElement) =>
+    new Promise<void>((resolve) =>
+      dialog.addEventListener('close', () => resolve(), { once: true })
+    );
+
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
@@ -267,11 +272,15 @@ describe('AppComponent', () => {
     imageButton?.click();
     fixture.detectChanges();
 
-    const dialog = compiled.querySelector<HTMLElement>('[role="dialog"]');
+    const dialog = compiled.querySelector<HTMLDialogElement>('dialog.lightbox-dialog');
     const image = dialog?.querySelector<HTMLImageElement>('.lightbox-image');
 
     expect(dialog).not.toBeNull();
-    expect(dialog?.getAttribute('aria-modal')).toBe('true');
+    expect(dialog?.open).toBeTrue();
+    expect(dialog?.matches(':modal')).toBeTrue();
+    expect(dialog?.getAttribute('closedby')).toBe('any');
+    expect(dialog?.hasAttribute('role')).toBeFalse();
+    expect(dialog?.hasAttribute('aria-modal')).toBeFalse();
     expect(dialog?.textContent).toContain('ToDoApp');
     expect(dialog?.textContent).toContain('Imagen 2 de 4');
     expect(image?.getAttribute('src')).toBe('DoneDay/DondeDay2.jpg');
@@ -289,8 +298,8 @@ describe('AppComponent', () => {
     imageButton?.click();
     fixture.detectChanges();
 
-    let dialog = compiled.querySelector<HTMLElement>('[role="dialog"]');
-    let image = dialog?.querySelector<HTMLImageElement>('.lightbox-image');
+    const dialog = compiled.querySelector<HTMLDialogElement>('dialog.lightbox-dialog');
+    const image = dialog?.querySelector<HTMLImageElement>('.lightbox-image');
     const previousButton = dialog?.querySelector<HTMLButtonElement>(
       '.lightbox-arrow[aria-label="Mostrar imagen anterior de ToDoApp"]'
     );
@@ -313,7 +322,7 @@ describe('AppComponent', () => {
     expect(image?.getAttribute('src')).toBe('DoneDay/DondeDay2.jpg');
   });
 
-  it('should close the lightbox on Escape and restore focus to its trigger', () => {
+  it('should close the lightbox from its dialog close button and restore focus to its trigger', async () => {
     const { fixture, compiled } = renderPortfolio();
     const imageButton = compiled.querySelector<HTMLButtonElement>(
       '.project-image-button[aria-label^="Abrir imagen 1 de 1 de App de domótica"]'
@@ -322,13 +331,42 @@ describe('AppComponent', () => {
     imageButton?.focus();
     imageButton?.click();
     fixture.detectChanges();
-    const dialog = compiled.querySelector<HTMLElement>('[role="dialog"]');
 
-    dialog?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    const dialog = compiled.querySelector<HTMLDialogElement>('dialog.lightbox-dialog');
+    const closeButton = dialog?.querySelector<HTMLButtonElement>('.lightbox-close');
+    const closed = waitForDialogClose(dialog!);
+
+    closeButton?.click();
+    await closed;
     fixture.detectChanges();
 
-    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+    expect(dialog?.open).toBeFalse();
+    expect(dialog?.returnValue).toBe('');
+    expect(dialog?.querySelector('.lightbox-image')).toBeNull();
     expect(document.activeElement).toBe(imageButton);
+  });
+
+  it('should reset lightbox state when closed via native dialog.close()', async () => {
+    const { fixture, compiled } = renderPortfolio();
+    const imageButton = compiled.querySelector<HTMLButtonElement>(
+      '.project-image-button[aria-label^="Abrir imagen 1 de 1 de App de domótica"]'
+    );
+
+    imageButton?.click();
+    fixture.detectChanges();
+
+    const dialog = compiled.querySelector<HTMLDialogElement>('dialog.lightbox-dialog');
+    expect(dialog?.open).toBeTrue();
+    expect(dialog?.querySelector('.lightbox-image')).not.toBeNull();
+
+    const closed = waitForDialogClose(dialog!);
+    dialog?.close('dismissed');
+    await closed;
+    fixture.detectChanges();
+
+    expect(dialog?.open).toBeFalse();
+    expect(dialog?.returnValue).toBe('');
+    expect(dialog?.querySelector('.lightbox-image')).toBeNull();
   });
 
   it('should render contact information and essential links without email CTAs', () => {
