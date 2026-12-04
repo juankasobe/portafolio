@@ -9,6 +9,8 @@ export interface HeroContent {
   readonly greetingIcon: {
     readonly src: string;
     readonly alt: string;
+    readonly width: number;
+    readonly height: number;
   };
   readonly name: string;
   readonly headline: string;
@@ -16,6 +18,8 @@ export interface HeroContent {
   readonly photo: {
     readonly src: string;
     readonly alt: string;
+    readonly width: number;
+    readonly height: number;
   };
   readonly badge: string;
   readonly cv: {
@@ -37,6 +41,8 @@ export interface EducationItem {
 export interface SkillItem {
   readonly src: string;
   readonly alt: string;
+  readonly width: number;
+  readonly height: number;
 }
 
 export interface AboutContent {
@@ -61,11 +67,15 @@ export interface ProjectLink {
 export interface ProjectToolIcon {
   readonly src: string;
   readonly alt: string;
+  readonly width: number;
+  readonly height: number;
 }
 
 export interface ProjectImage {
   readonly src: string;
   readonly alt: string;
+  readonly width: number;
+  readonly height: number;
   readonly className?: string;
 }
 
@@ -140,14 +150,18 @@ export const heroContent: HeroContent = {
   greetingIcon: {
     src: 'hola.png',
     alt: '',
+    width: 48,
+    height: 48,
   },
   name: 'Juan Carlos Soberón',
   headline: 'Desarrollador web y móvil enfocado en Angular e Ionic.',
   description:
     'Diseño y construyo interfaces responsivas, aplicaciones móviles y soluciones conectadas a datos con una base técnica clara y mantenible.',
   photo: {
-    src: 'selfie2.png',
+    src: 'selfie2.webp',
     alt: 'Foto de Juan Carlos Soberón',
+    width: 666,
+    height: 712,
   },
   badge: 'Angular · Ionic · MySQL',
   cv: {
@@ -197,11 +211,11 @@ export const aboutContent: AboutContent = {
   ],
   skillsTitle: 'Habilidades',
   skills: [
-    { src: 'angular.png', alt: 'Angular' },
-    { src: 'boot.png', alt: 'Bootstrap' },
-    { src: 'nodejs.png', alt: 'Node.js' },
-    { src: 'Net.png', alt: '.NET' },
-    { src: 'mysql2.png', alt: 'MySQL' },
+    { src: 'angular.png', alt: 'Angular', width: 48, height: 48 },
+    { src: 'boot.png', alt: 'Bootstrap', width: 48, height: 48 },
+    { src: 'nodejs.webp', alt: 'Node.js', width: 108, height: 108 },
+    { src: 'Net.webp', alt: '.NET', width: 108, height: 108 },
+    { src: 'mysql2.webp', alt: 'MySQL', width: 108, height: 72 },
   ],
 };
 
@@ -213,8 +227,10 @@ export const projectsContent: ProjectsContent = {
       mediaClass: 'app-media',
       images: [
         {
-          src: 'app.png',
+          src: 'app.webp',
           alt: 'Vista de la app de domótica',
+          width: 230,
+          height: 235,
           className: 'app-preview',
         },
       ],
@@ -239,26 +255,34 @@ export const projectsContent: ProjectsContent = {
           iconClass: 'bi bi-github whiteIcon icono',
         },
       ],
-      toolIcons: [{ src: 'ionic.png', alt: 'Ionic' }],
+      toolIcons: [{ src: 'ionic.png', alt: 'Ionic', width: 48, height: 48 }],
     },
     {
       mediaClass: 'app-media',
       images: [
         {
-          src: 'DoneDay/DondeDay1.jpg',
+          src: 'DoneDay/DoneDay1.webp',
           alt: 'Pantalla principal de ToDoApp con progreso y tareas pendientes',
+          width: 720,
+          height: 1559,
         },
         {
-          src: 'DoneDay/DondeDay2.jpg',
+          src: 'DoneDay/DoneDay2.webp',
           alt: 'Formulario de ToDoApp para crear una tarea con categoría y prioridad',
+          width: 720,
+          height: 1559,
         },
         {
-          src: 'DoneDay/DondeDay3.jpg',
+          src: 'DoneDay/DoneDay3.webp',
           alt: 'Vista de categorías de ToDoApp para organizar las tareas',
+          width: 720,
+          height: 1559,
         },
         {
-          src: 'DoneDay/DondeDay4.jpg',
+          src: 'DoneDay/DoneDay4.webp',
           alt: 'Menú lateral de ToDoApp con accesos a tareas y categorías',
+          width: 720,
+          height: 1559,
         },
       ],
       type: 'Ionic · Angular · Android',
@@ -282,22 +306,28 @@ export const projectsContent: ProjectsContent = {
           iconClass: 'bi bi-github whiteIcon icono',
         },
       ],
-      toolIcons: [{ src: 'ionic.png', alt: 'Ionic' }],
+      toolIcons: [{ src: 'ionic.png', alt: 'Ionic', width: 48, height: 48 }],
     },
     {
       mediaClass: 'app-media',
       images: [
         {
-          src: 'FinanzasApp/FinanzasApp1.jpg',
+          src: 'FinanzasApp/FinanzasApp1.webp',
           alt: 'Dashboard de FinanzasApp con balance, ingresos, gastos y presupuestos',
+          width: 720,
+          height: 1559,
         },
         {
-          src: 'FinanzasApp/FinanzasApp2.jpg',
+          src: 'FinanzasApp/FinanzasApp2.webp',
           alt: 'Pantalla de transacciones de FinanzasApp para registrar movimientos',
+          width: 720,
+          height: 1559,
         },
         {
-          src: 'FinanzasApp/FinanzasApp3.jpg',
+          src: 'FinanzasApp/FinanzasApp3.webp',
           alt: 'Pantalla de categorías de FinanzasApp con categorías integradas',
+          width: 720,
+          height: 1559,
         },
       ],
       type: 'Kotlin · Jetpack Compose · Android',

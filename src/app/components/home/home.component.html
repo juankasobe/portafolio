@@ -1,12 +1,12 @@
 <section class="hero section-shell" id="home">
     <div class="hero-grid">
         <div class="hero-photo-wrap">
-            <img [src]="hero.photo.src" [alt]="hero.photo.alt" class="imgPersonal" />
+            <img [src]="hero.photo.src" [alt]="hero.photo.alt" [width]="hero.photo.width" [height]="hero.photo.height" fetchpriority="high" class="imgPersonal" />
             <div class="hero-badge">{{ hero.badge }}</div>
         </div>
         <div class="hero-copy">
             <p class="section-kicker">
-                {{ hero.greeting }} <img [src]="hero.greetingIcon.src" [alt]="hero.greetingIcon.alt" class="icoPersonal greeting-icon" /> soy
+                {{ hero.greeting }} <img [src]="hero.greetingIcon.src" [alt]="hero.greetingIcon.alt" [width]="hero.greetingIcon.width" [height]="hero.greetingIcon.height" class="icoPersonal greeting-icon" /> soy
             </p>
             <h1>{{ hero.name }}</h1>
             <h2>{{ hero.headline }}</h2>

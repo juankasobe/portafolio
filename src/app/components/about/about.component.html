@@ -36,7 +36,7 @@
         <h4>{{ about.skillsTitle }}</h4>
         <div class="skills-list">
           @for (skill of about.skills; track skill.src) {
-            <img [src]="skill.src" [alt]="skill.alt" class="icoProgramacion" />
+            <img [src]="skill.src" [alt]="skill.alt" [width]="skill.width" [height]="skill.height" loading="lazy" decoding="async" class="icoProgramacion" />
           }
         </div>
       </div>

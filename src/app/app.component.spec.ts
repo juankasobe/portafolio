@@ -202,10 +202,10 @@ describe('AppComponent', () => {
       toDoAppCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
     );
     expect(toDoAppImages.map((image) => image.getAttribute('src'))).toEqual([
-      'DoneDay/DondeDay1.jpg',
-      'DoneDay/DondeDay2.jpg',
-      'DoneDay/DondeDay3.jpg',
-      'DoneDay/DondeDay4.jpg',
+      'DoneDay/DoneDay1.webp',
+      'DoneDay/DoneDay2.webp',
+      'DoneDay/DoneDay3.webp',
+      'DoneDay/DoneDay4.webp',
     ]);
     expect(toDoAppImages.map((image) => image.getAttribute('alt'))).toEqual([
       'Pantalla principal de ToDoApp con progreso y tareas pendientes',
@@ -233,9 +233,9 @@ describe('AppComponent', () => {
       finanzasAppCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
     );
     expect(finanzasAppImages.map((image) => image.getAttribute('src'))).toEqual([
-      'FinanzasApp/FinanzasApp1.jpg',
-      'FinanzasApp/FinanzasApp2.jpg',
-      'FinanzasApp/FinanzasApp3.jpg',
+      'FinanzasApp/FinanzasApp1.webp',
+      'FinanzasApp/FinanzasApp2.webp',
+      'FinanzasApp/FinanzasApp3.webp',
     ]);
     expect(finanzasAppImages.map((image) => image.getAttribute('alt'))).toEqual([
       'Dashboard de FinanzasApp con balance, ingresos, gastos y presupuestos',
@@ -283,7 +283,7 @@ describe('AppComponent', () => {
     expect(dialog?.hasAttribute('aria-modal')).toBeFalse();
     expect(dialog?.textContent).toContain('ToDoApp');
     expect(dialog?.textContent).toContain('Imagen 2 de 4');
-    expect(image?.getAttribute('src')).toBe('DoneDay/DondeDay2.jpg');
+    expect(image?.getAttribute('src')).toBe('DoneDay/DoneDay2.webp');
     expect(image?.getAttribute('alt')).toBe(
       'Formulario de ToDoApp para crear una tarea con categoría y prioridad'
     );
@@ -311,15 +311,15 @@ describe('AppComponent', () => {
     expect(nextButton?.disabled).toBeFalse();
     nextButton?.click();
     fixture.detectChanges();
-    expect(image?.getAttribute('src')).toBe('DoneDay/DondeDay2.jpg');
+    expect(image?.getAttribute('src')).toBe('DoneDay/DoneDay2.webp');
 
     dialog?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     fixture.detectChanges();
-    expect(image?.getAttribute('src')).toBe('DoneDay/DondeDay3.jpg');
+    expect(image?.getAttribute('src')).toBe('DoneDay/DoneDay3.webp');
 
     dialog?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     fixture.detectChanges();
-    expect(image?.getAttribute('src')).toBe('DoneDay/DondeDay2.jpg');
+    expect(image?.getAttribute('src')).toBe('DoneDay/DoneDay2.webp');
   });
 
   it('should close the lightbox from its dialog close button and restore focus to its trigger', async () => {
@@ -423,5 +423,40 @@ describe('AppComponent', () => {
 
     expect(compiled.querySelectorAll('a[href^="mailto:"]').length).toBe(0);
     expect(compiled.textContent).toContain('juanka5200@outlook.com');
+  });
+
+  it('should optimize hero LCP priority, navbar avatar, and intrinsic image dimensions', () => {
+    const { compiled } = renderPortfolio();
+    const heroPhoto = compiled.querySelector<HTMLImageElement>('img.imgPersonal');
+    const navbarAvatar = compiled.querySelector<HTMLImageElement>('img.icoSelfie');
+    const allImages = Array.from(compiled.querySelectorAll<HTMLImageElement>('img'));
+    const belowFoldImages = Array.from(
+      compiled.querySelectorAll<HTMLImageElement>('.skills-list img, .project-gallery img')
+    );
+
+    expect(heroPhoto?.getAttribute('src')).toBe('selfie2.webp');
+    expect(heroPhoto?.getAttribute('fetchpriority')).toBe('high');
+    expect(heroPhoto?.getAttribute('loading')).toBeNull();
+    expect(heroPhoto?.getAttribute('width')).toBe('666');
+    expect(heroPhoto?.getAttribute('height')).toBe('712');
+
+    expect(navbarAvatar?.getAttribute('src')).toBe('selfie-avatar.webp');
+    expect(navbarAvatar?.getAttribute('width')).toBe('34');
+    expect(navbarAvatar?.getAttribute('height')).toBe('34');
+
+    expect(allImages.length).toBeGreaterThan(0);
+    expect(
+      allImages.every(
+        (img) => Boolean(img.getAttribute('width')) && Boolean(img.getAttribute('height'))
+      )
+    ).toBeTrue();
+
+    expect(belowFoldImages.length).toBeGreaterThan(0);
+    expect(
+      belowFoldImages.every(
+        (img) =>
+          img.getAttribute('loading') === 'lazy' && img.getAttribute('fetchpriority') !== 'low'
+      )
+    ).toBeTrue();
   });
 });

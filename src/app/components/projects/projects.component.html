@@ -60,7 +60,7 @@
                                     type="button"
                                     [attr.aria-label]="'Abrir imagen ' + ($index + 1) + ' de ' + project.images.length + ' de ' + project.title + ': ' + image.alt"
                                     (click)="projectLightbox.open(project, $index)">
-                                    <img [src]="image.src" [class]="image.className ?? ''" [alt]="image.alt" loading="lazy">
+                                    <img [src]="image.src" [class]="image.className ?? ''" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async">
                               </button>
                         }
                   </div>
@@ -99,7 +99,7 @@
                                     </a>
                               }
                               @for (icon of project.toolIcons; track icon.src) {
-                                    <img [src]="icon.src" [alt]="icon.alt" class="icoPersonal" />
+                                    <img [src]="icon.src" [alt]="icon.alt" [width]="icon.width" [height]="icon.height" loading="lazy" decoding="async" class="icoPersonal" />
                               }
                         </div>
                   </div>
