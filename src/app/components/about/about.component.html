@@ -1,7 +1,7 @@
 <section class="about section-shell" id="about">
   <div class="section-heading">
     <p class="section-kicker">{{ about.kicker }}</p>
-    <h3 class="section-title">{{ about.title }}</h3>
+    <h2 class="section-title">{{ about.title }}</h2>
   </div>
 
   <div class="about-layout">
@@ -14,13 +14,13 @@
           <li>{{ highlight }}</li>
         }
       </ul>
-      <p class="contact-text" aria-label="Correo de contacto">
+      <p class="contact-text">
         {{ about.contactEmail }}
       </p>
     </div>
 
     <div class="about-details">
-      <div class="education-grid" [attr.aria-label]="about.educationLabel">
+      <div class="education-grid">
         @for (education of about.education; track education.type) {
           <div class="card cardWidth card-hover">
             <div class="card-header text-bg-secondary">{{ education.type }}</div>
@@ -33,7 +33,7 @@
       </div>
 
       <div class="skills-panel">
-        <h4>{{ about.skillsTitle }}</h4>
+        <h3>{{ about.skillsTitle }}</h3>
         <div class="skills-list">
           @for (skill of about.skills; track skill.src) {
             <img [src]="skill.src" [alt]="skill.alt" [width]="skill.width" [height]="skill.height" loading="lazy" decoding="async" class="icoProgramacion" />

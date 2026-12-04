@@ -69,6 +69,10 @@ section,
   padding: var(--section-y) 0;
 }
 
+section[id] {
+  scroll-margin-top: clamp(4.75rem, 8vw, 5.75rem);
+}
+
 h1,
 h2,
 h3,
@@ -94,6 +98,32 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.65rem 1rem;
+  color: #181511;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: var(--shadow);
 }
 
 .section-heading {

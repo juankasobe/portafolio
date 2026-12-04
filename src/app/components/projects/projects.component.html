@@ -1,7 +1,7 @@
 <section class="projects section-shell" id="proyectos">
       <div class="section-heading">
             <p class="section-kicker">{{ projects.kicker }}</p>
-            <h3 class="section-title">{{ projects.title }}</h3>
+            <h2 class="section-title">{{ projects.title }}</h2>
       </div>
 
       <p id="projects-carousel-instructions" class="carousel-instructions">
@@ -16,7 +16,7 @@
                   aria-label="Mostrar proyecto anterior"
                   aria-controls="projects-carousel"
                   title="Mostrar proyecto anterior"
-                  [disabled]="currentProjectIndex === 0"
+                  [disabled]="currentProjectIndex() === 0"
                   (click)="moveProject(-1)">
                   <i class="bi bi-arrow-left" aria-hidden="true"></i>
             </button>
@@ -26,7 +26,7 @@
                   aria-label="Mostrar proyecto siguiente"
                   aria-controls="projects-carousel"
                   title="Mostrar proyecto siguiente"
-                  [disabled]="carouselAtEnd || currentProjectIndex === projects.items.length - 1"
+                  [disabled]="carouselAtEnd() || currentProjectIndex() === projects.items.length - 1"
                   (click)="moveProject(1)">
                   <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
@@ -42,7 +42,6 @@
             aria-describedby="projects-carousel-instructions"
             aria-live="off"
             tabindex="0"
-            (scroll)="updateCurrentProject()"
             (keydown)="onCarouselKeydown($event)">
             <ol class="projects-track">
                   @for (project of projects.items; track project.title) {
@@ -65,11 +64,11 @@
                         }
                   </div>
                   <div class="card-body">
-                        <div class="project-meta" aria-label="Datos del proyecto">
+                        <div class="project-meta">
                               <span class="project-type">{{ project.type }}</span>
                               <span class="project-status">{{ project.status }}</span>
                         </div>
-                        <h5 class="card-title">{{ project.title }}</h5>
+                        <h3 class="card-title">{{ project.title }}</h3>
                         <p class="project-summary">{{ project.summary }}</p>
                         <p class="card-text">{{ project.description }}</p>
 
@@ -80,7 +79,7 @@
                               </div>
                         }
 
-                        <div class="project-stack" aria-label="Tecnologías utilizadas">
+                        <div class="project-stack">
                               @for (technology of project.stack; track technology) {
                                     <span class="stack-badge">{{ technology }}</span>
                               }
@@ -94,8 +93,8 @@
 
                         <div class="project-links">
                               @for (link of project.links; track link.href) {
-                                    <a [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noreferrer">
-                                          <i [class]="link.iconClass"></i>
+                                    <a [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noopener noreferrer">
+                                          <i [class]="link.iconClass" aria-hidden="true"></i>
                                     </a>
                               }
                               @for (icon of project.toolIcons; track icon.src) {

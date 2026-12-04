@@ -1,7 +1,28 @@
 export interface HeroSocialLink {
   readonly href: string;
   readonly title: string;
+  readonly ariaLabel: string;
   readonly iconClass: string;
+}
+
+export interface NavbarLink {
+  readonly href: string;
+  readonly fragment: string;
+  readonly label: string;
+}
+
+export interface NavbarContent {
+  readonly navAriaLabel: string;
+  readonly brandLabel: string;
+  readonly brandHref: string;
+  readonly brandFragment: string;
+  readonly avatar: {
+    readonly src: string;
+    readonly alt: string;
+    readonly width: number;
+    readonly height: number;
+  };
+  readonly links: readonly NavbarLink[];
 }
 
 export interface HeroContent {
@@ -174,20 +195,42 @@ export const heroContent: HeroContent = {
     {
       href: 'https://www.linkedin.com/in/juan-sober%C3%B3n-573446277',
       title: 'LinkedIn',
+      ariaLabel: 'Ver perfil de Juan Carlos Soberón en LinkedIn',
       iconClass: 'bi bi-linkedin whiteIcon icono',
     },
     {
       href: 'https://github.com/juankasobe',
       title: 'GitHub',
+      ariaLabel: 'Ver perfil de Juan Carlos Soberón en GitHub',
       iconClass: 'bi bi-github whiteIcon icono',
     },
   ],
   focusMetrics: ['Apps móviles', 'Frontends responsivos', 'Datos SQL'],
 };
 
+export const navbarContent: NavbarContent = {
+  navAriaLabel: 'Principal',
+  brandLabel: 'Juan Soberón',
+  brandHref: '#home',
+  brandFragment: 'home',
+  avatar: {
+    src: 'selfie-avatar.webp',
+    alt: 'Foto de Juan Soberón',
+    width: 34,
+    height: 34,
+  },
+  links: [
+    { href: '#home', fragment: 'home', label: 'Inicio' },
+    { href: '#about', fragment: 'about', label: 'Sobre mí' },
+    { href: '#proyectos', fragment: 'proyectos', label: 'Proyectos' },
+    { href: '#experiencia', fragment: 'experiencia', label: 'Experiencia' },
+    { href: '#contacto', fragment: 'contacto', label: 'Contacto' },
+  ],
+};
+
 export const aboutContent: AboutContent = {
   kicker: 'Perfil',
-  title: 'Sobre mi',
+  title: 'Sobre mí',
   intro:
     'Soy desarrollador web y móvil con foco en construir interfaces claras, responsivas y mantenibles. Trabajo principalmente con Angular e Ionic, integrando bases de datos y cuidando que cada solución sea simple de usar y fácil de evolucionar.',
   highlights: [
@@ -364,9 +407,10 @@ export const experienceContent: ExperienceContent = {
       role: 'Soporte técnico de software e infraestructura',
       company: 'Incomis',
       descriptionBeforeHighlight:
-        'Experiencia en soporte técnico, mantenimiento y corrección de incidencias para sistemas empresariales dentro de',
+        'Experiencia en soporte técnico, mantenimiento y corrección de incidencias para sistemas empresariales dentro de ',
       highlightedText: 'Incomis',
-      descriptionAfterHighlight: 'empresa de tecnología de la información ubicada en Ambato, Ecuador.',
+      descriptionAfterHighlight:
+        ', empresa de tecnología de la información ubicada en Ambato, Ecuador.',
       highlights: [
         'Atención de problemas relacionados con software e infraestructura.',
         'Apoyo en mantenimiento y revisión de sistemas empresariales.',

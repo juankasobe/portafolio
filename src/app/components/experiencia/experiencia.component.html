@@ -1,18 +1,16 @@
 <section class="experience section-shell" id="experiencia">
     <div class="section-heading">
         <p class="section-kicker">{{ experience.kicker }}</p>
-        <h3 class="section-title">{{ experience.title }}</h3>
+        <h2 class="section-title">{{ experience.title }}</h2>
     </div>
 
     @for (item of experience.items; track item.role) {
     <div class="card experience-card">
-        <h5 class="card-header text-bg-secondary">{{ item.role }}</h5>
+        <h3 class="card-header text-bg-secondary">{{ item.role }}</h3>
         <div class="card-body">
-            <h5 class="card-title">{{ item.company }}</h5>
+            <h4 class="card-title">{{ item.company }}</h4>
             <p class="card-text">
-                {{ item.descriptionBeforeHighlight }}
-                <strong>{{ item.highlightedText }}</strong>
-                {{ item.descriptionAfterHighlight }}
+                {{ item.descriptionBeforeHighlight }}<strong>{{ item.highlightedText }}</strong>{{ item.descriptionAfterHighlight }}
             </p>
             <ul class="experience-highlights" aria-label="Aportes de la experiencia">
                 @for (highlight of item.highlights; track highlight) {

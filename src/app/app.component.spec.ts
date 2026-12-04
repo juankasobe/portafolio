@@ -459,4 +459,52 @@ describe('AppComponent', () => {
       )
     ).toBeTrue();
   });
+
+  it('should preserve accessible landmarks, sequential headings, skip link, and safe external links', () => {
+    const { compiled } = renderPortfolio();
+    const skipLink = compiled.querySelector<HTMLAnchorElement>('header > a.skip-link');
+    const main = compiled.querySelector<HTMLElement>('main#main-content');
+    const navs = Array.from(compiled.querySelectorAll<HTMLElement>('nav'));
+    const headings = Array.from(
+      compiled.querySelectorAll<HTMLElement>('main h1, main h2, main h3, main h4, main h5, main h6')
+    );
+    const headingLevels = headings.map((heading) => Number(heading.tagName.slice(1)));
+    const heroSocialLinks = Array.from(
+      compiled.querySelectorAll<HTMLAnchorElement>('.hero-actions .social-link')
+    );
+    const externalLinks = Array.from(
+      compiled.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')
+    );
+
+    expect(skipLink?.getAttribute('href')).toBe('#main-content');
+    expect(main).not.toBeNull();
+    expect(navs.map((nav) => nav.getAttribute('aria-label'))).toEqual([
+      'Principal',
+      'Enlaces esenciales del pie de página',
+    ]);
+
+    expect(headingLevels.filter((level) => level === 1).length).toBe(1);
+    expect(headingLevels.some((level) => level >= 5)).toBeFalse();
+    for (let i = 1; i < headingLevels.length; i++) {
+      expect(headingLevels[i]).toBeLessThanOrEqual(headingLevels[i - 1] + 1);
+    }
+
+    expect(heroSocialLinks.length).toBe(2);
+    expect(
+      heroSocialLinks.every(
+        (link) =>
+          Boolean(link.getAttribute('aria-label')) &&
+          link.querySelector('i')?.getAttribute('aria-hidden') === 'true'
+      )
+    ).toBeTrue();
+
+    expect(externalLinks.length).toBeGreaterThan(0);
+    expect(
+      externalLinks.every((link) => link.getAttribute('rel') === 'noopener noreferrer')
+    ).toBeTrue();
+
+    expect(compiled.querySelector('#experiencia')?.textContent).toContain(
+      'dentro de Incomis, empresa de tecnología'
+    );
+  });
 });

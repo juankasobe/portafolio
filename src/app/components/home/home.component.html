@@ -9,7 +9,7 @@
                 {{ hero.greeting }} <img [src]="hero.greetingIcon.src" [alt]="hero.greetingIcon.alt" [width]="hero.greetingIcon.width" [height]="hero.greetingIcon.height" class="icoPersonal greeting-icon" /> soy
             </p>
             <h1>{{ hero.name }}</h1>
-            <h2>{{ hero.headline }}</h2>
+            <p class="hero-headline">{{ hero.headline }}</p>
             <p class="hero-text">
                 {{ hero.description }}
             </p>
@@ -18,12 +18,12 @@
                     {{ hero.cv.label }}
                 </a>
                 @for (link of hero.socialLinks; track link.href) {
-                    <a class="social-link" [href]="link.href" target="_blank" [title]="link.title" rel="noreferrer">
-                        <i [class]="link.iconClass"></i>
+                    <a class="social-link" [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noopener noreferrer">
+                        <i [class]="link.iconClass" aria-hidden="true"></i>
                     </a>
                 }
             </div>
-            <div class="hero-metrics" aria-label="Áreas de enfoque">
+            <div class="hero-metrics">
                 @for (metric of hero.focusMetrics; track metric) {
                     <span>{{ metric }}</span>
                 }

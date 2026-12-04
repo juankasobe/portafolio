@@ -87,4 +87,55 @@ describe('NavbarComponent', () => {
     expect(viewportScroller.scrollToAnchor).toHaveBeenCalledOnceWith('about');
     expect(component.menuOpen).toBeFalse();
   });
+
+  it('exposes an accessible navigation landmark label', () => {
+    const nav = fixture.nativeElement.querySelector('nav') as HTMLElement | null;
+
+    expect(nav?.getAttribute('aria-label')).toBe('Principal');
+  });
+
+  it('hides on scroll down and reveals on scroll up', () => {
+    const nav = fixture.nativeElement.querySelector('nav') as HTMLElement;
+
+    expect(nav.classList).toContain('navbar-shown');
+
+    component.syncVisibilityForScroll(120);
+    fixture.detectChanges();
+
+    expect(nav.classList).toContain('navbar-hidden');
+    expect(nav.classList).not.toContain('navbar-shown');
+
+    component.syncVisibilityForScroll(60);
+    fixture.detectChanges();
+
+    expect(nav.classList).toContain('navbar-shown');
+    expect(nav.classList).not.toContain('navbar-hidden');
+  });
+
+  it('stays visible on scroll down while the mobile menu is open', () => {
+    const nav = fixture.nativeElement.querySelector('nav') as HTMLElement;
+    component.menuOpen = true;
+    fixture.detectChanges();
+
+    component.syncVisibilityForScroll(180);
+    fixture.detectChanges();
+
+    expect(nav.classList).toContain('navbar-shown');
+    expect(nav.classList).not.toContain('navbar-hidden');
+  });
+
+  it('reveals the navbar when keyboard focus enters a link while hidden', () => {
+    const nav = fixture.nativeElement.querySelector('nav') as HTMLElement;
+    const firstLink = fixture.nativeElement.querySelector('.nav-link') as HTMLAnchorElement;
+
+    component.syncVisibilityForScroll(140);
+    fixture.detectChanges();
+    expect(nav.classList).toContain('navbar-hidden');
+
+    firstLink.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(nav.classList).toContain('navbar-shown');
+    expect(nav.classList).not.toContain('navbar-hidden');
+  });
 });

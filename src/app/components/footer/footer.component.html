@@ -11,7 +11,7 @@
           [href]="link.href"
           [attr.aria-label]="link.ariaLabel"
           [attr.target]="link.external ? '_blank' : null"
-          [attr.rel]="link.external ? 'noreferrer' : null"
+          [attr.rel]="link.external ? 'noopener noreferrer' : null"
         >
           {{ link.label }}
         </a>
