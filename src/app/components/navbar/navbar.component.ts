@@ -22,6 +22,7 @@ import { navbarContent } from '../../content/portfolio-content';
 export class NavbarComponent {
   protected readonly navbar = navbarContent;
   protected readonly navbarVisible = signal(true);
+  protected readonly activeSection = signal('home');
 
   private readonly viewportScroller = inject(ViewportScroller);
   private readonly ngZone = inject(NgZone);
@@ -49,12 +50,32 @@ export class NavbarComponent {
         });
       };
 
+      let sectionObserver: IntersectionObserver | undefined;
+
       this.ngZone.runOutsideAngular(() => {
         window.addEventListener('scroll', onScroll, { passive: true });
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+          if (sections.length > 0) {
+            sectionObserver = new IntersectionObserver(
+              (entries) => {
+                const visibleEntry = entries.find((entry) => entry.isIntersecting);
+                const targetId = visibleEntry?.target.id;
+                if (targetId && targetId !== this.activeSection()) {
+                  this.ngZone.run(() => this.activeSection.set(targetId));
+                }
+              },
+              { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+            );
+            sections.forEach((section) => sectionObserver?.observe(section));
+          }
+        }
       });
 
       this.destroyRef.onDestroy(() => {
         window.removeEventListener('scroll', onScroll);
+        sectionObserver?.disconnect();
         if (rafId !== 0) {
           window.cancelAnimationFrame(rafId);
         }
@@ -73,8 +94,13 @@ export class NavbarComponent {
     }
   }
 
+  public setActiveSection(sectionId: string): void {
+    this.activeSection.set(sectionId);
+  }
+
   public onClick(elementId: string, event?: Event): void {
     event?.preventDefault();
+    this.activeSection.set(elementId);
     this.viewportScroller.scrollToAnchor(elementId);
     this.menuOpenState.set(false);
   }

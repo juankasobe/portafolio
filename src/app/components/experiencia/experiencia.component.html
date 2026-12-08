@@ -5,10 +5,21 @@
     </div>
 
     @for (item of experience.items; track item.role) {
-    <div class="card experience-card">
+    <div class="card experience-card reveal-on-scroll">
         <h3 class="card-header text-bg-secondary">{{ item.role }}</h3>
         <div class="card-body">
-            <h4 class="card-title">{{ item.company }}</h4>
+            <div class="experience-meta">
+                <h4 class="card-title">{{ item.company }}</h4>
+                @if (item.period || item.location) {
+                    <p class="experience-period">
+                        @if (item.period && item.location) {
+                            {{ item.period }} · {{ item.location }}
+                        } @else {
+                            {{ item.period || item.location }}
+                        }
+                    </p>
+                }
+            </div>
             <p class="card-text">
                 {{ item.descriptionBeforeHighlight }}<strong>{{ item.highlightedText }}</strong>{{ item.descriptionAfterHighlight }}
             </p>

@@ -25,6 +25,13 @@ export interface NavbarContent {
   readonly links: readonly NavbarLink[];
 }
 
+export interface AmbientMedia {
+  readonly videoSrc: string;
+  readonly posterSrc: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface HeroContent {
   readonly greeting: string;
   readonly greetingIcon: {
@@ -42,6 +49,7 @@ export interface HeroContent {
     readonly width: number;
     readonly height: number;
   };
+  readonly ambientMedia: AmbientMedia;
   readonly badge: string;
   readonly cv: {
     readonly href: string;
@@ -57,13 +65,14 @@ export interface EducationItem {
   readonly type: string;
   readonly title: string;
   readonly institution: string;
+  readonly year?: string;
 }
 
 export interface SkillItem {
-  readonly src: string;
-  readonly alt: string;
-  readonly width: number;
-  readonly height: number;
+  readonly label: string;
+  readonly src?: string;
+  readonly width?: number;
+  readonly height?: number;
 }
 
 export interface AboutContent {
@@ -81,6 +90,7 @@ export interface AboutContent {
 export interface ProjectLink {
   readonly href: string;
   readonly title: string;
+  readonly label: string;
   readonly ariaLabel: string;
   readonly iconClass: string;
 }
@@ -102,6 +112,7 @@ export interface ProjectImage {
 
 export interface PortfolioProject {
   readonly mediaClass: string;
+  readonly ambientMedia?: AmbientMedia;
   readonly images: readonly ProjectImage[];
   readonly type: string;
   readonly status: string;
@@ -124,6 +135,8 @@ export interface ProjectsContent {
 export interface ExperienceItem {
   readonly role: string;
   readonly company: string;
+  readonly period?: string;
+  readonly location?: string;
   readonly descriptionBeforeHighlight: string;
   readonly highlightedText: string;
   readonly descriptionAfterHighlight: string;
@@ -141,11 +154,11 @@ export interface BaseLink {
   readonly label: string;
   readonly ariaLabel: string;
   readonly external?: boolean;
+  readonly download?: string;
 }
 
 export interface ContactLink extends BaseLink {
   readonly iconClass: string;
-  readonly download?: string;
 }
 
 export type FooterLink = BaseLink;
@@ -175,16 +188,22 @@ export const heroContent: HeroContent = {
     height: 48,
   },
   name: 'Juan Carlos Soberón',
-  headline: 'Desarrollador web y móvil enfocado en Angular e Ionic.',
+  headline: 'Desarrollador web y móvil en Angular e Ionic.',
   description:
-    'Diseño y construyo interfaces responsivas, aplicaciones móviles y soluciones conectadas a datos con una base técnica clara y mantenible.',
+    'Construyo aplicaciones móviles y frontends claros para uso diario, integrando bases de datos, sistemas Odoo y arquitectura mantenible desde Ambato, Ecuador.',
   photo: {
     src: 'selfie2.webp',
     alt: 'Foto de Juan Carlos Soberón',
     width: 666,
     height: 712,
   },
-  badge: 'Angular · Ionic · MySQL',
+  ambientMedia: {
+    videoSrc: 'motion/hero-ambient.mp4',
+    posterSrc: 'motion/hero-poster.webp',
+    width: 1280,
+    height: 720,
+  },
+  badge: 'Angular · Ionic · Odoo · SQL',
   cv: {
     href: 'CV_Juan_Soberon.pdf',
     download: 'CV_Juan_Soberon.pdf',
@@ -205,7 +224,7 @@ export const heroContent: HeroContent = {
       iconClass: 'bi bi-github whiteIcon icono',
     },
   ],
-  focusMetrics: ['Apps móviles', 'Frontends responsivos', 'Datos SQL'],
+  focusMetrics: ['Apps móviles', 'Frontends Angular', 'Odoo & SQL', 'Ambato, Ecuador'],
 };
 
 export const navbarContent: NavbarContent = {
@@ -232,11 +251,11 @@ export const aboutContent: AboutContent = {
   kicker: 'Perfil',
   title: 'Sobre mí',
   intro:
-    'Soy desarrollador web y móvil con foco en construir interfaces claras, responsivas y mantenibles. Trabajo principalmente con Angular e Ionic, integrando bases de datos y cuidando que cada solución sea simple de usar y fácil de evolucionar.',
+    'Me enfoco en cómo se construye y mantiene cada producto: interfaces responsivas con Angular e Ionic, aplicaciones locales con SQLite y trabajo real en sistemas empresariales y despliegues de Odoo.',
   highlights: [
-    'Desarrollo de interfaces web y móviles con Angular, Ionic, HTML y CSS.',
-    'Base técnica en Ingeniería en Ciencias de la Computación.',
-    'Interés en soluciones conectadas a datos y experiencias responsivas.',
+    'Desarrollo de aplicaciones web y móviles con Angular, Ionic, Capacitor y SQLite.',
+    'Experiencia en soporte de software, infraestructura y operación e implementaciones de Odoo.',
+    'Uso de agentes y herramientas de IA en el flujo de desarrollo bajo criterio técnico, arquitectura limpia y pruebas automatizadas.',
   ],
   contactEmail: 'juanka5200@outlook.com',
   educationLabel: 'Estudios',
@@ -245,20 +264,27 @@ export const aboutContent: AboutContent = {
       type: 'Universidad',
       title: 'Ingeniería en Ciencias de la Computación',
       institution: 'Universidad Tecnológica Indoamérica',
+      year: '2024',
     },
     {
       type: 'Certificado',
-      title: 'Mobile Application Developer 2.0 Http And Mqtt',
+      title: 'Mobile Application Developer 2.0 HTTP and MQTT',
       institution: 'Universidad Tecnológica Indoamérica',
+      year: '2024',
     },
   ],
   skillsTitle: 'Habilidades',
   skills: [
-    { src: 'angular.png', alt: 'Angular', width: 48, height: 48 },
-    { src: 'boot.png', alt: 'Bootstrap', width: 48, height: 48 },
-    { src: 'nodejs.webp', alt: 'Node.js', width: 108, height: 108 },
-    { src: 'Net.webp', alt: '.NET', width: 108, height: 108 },
-    { src: 'mysql2.webp', alt: 'MySQL', width: 108, height: 72 },
+    { label: 'Angular', src: 'angular.png', width: 48, height: 48 },
+    { label: 'Ionic', src: 'ionic.png', width: 48, height: 48 },
+    { label: 'Odoo', src: 'odoo.png', width: 96, height: 96 },
+    { label: 'SQLite' },
+    { label: 'MySQL', src: 'mysql2.webp', width: 108, height: 72 },
+    { label: 'PostgreSQL' },
+    { label: 'Node.js', src: 'nodejs.webp', width: 108, height: 108 },
+    { label: '.NET / C#', src: 'Net.webp', width: 108, height: 108 },
+    { label: 'Java' },
+    { label: 'Flujos con IA' },
   ],
 };
 
@@ -267,74 +293,100 @@ export const projectsContent: ProjectsContent = {
   title: 'Proyectos',
   items: [
     {
-      mediaClass: 'app-media',
+      mediaClass: 'desktop-media',
+      ambientMedia: {
+        videoSrc: 'motion/hero-ambient.mp4',
+        posterSrc: 'motion/hero-poster.webp',
+        width: 1280,
+        height: 720,
+      },
       images: [
         {
-          src: 'app.webp',
-          alt: 'Vista de la app de domótica',
-          width: 230,
-          height: 235,
-          className: 'app-preview',
+          src: 'ControlInventario/ControlInventario1.webp',
+          alt: 'Listado principal de Control Inventario con búsqueda, stock actual y paginación',
+          width: 1024,
+          height: 613,
+        },
+        {
+          src: 'ControlInventario/ControlInventario2.webp',
+          alt: 'Panel de ajuste de stock en Control Inventario con factura, fecha y tipo de operación',
+          width: 1024,
+          height: 383,
+        },
+        {
+          src: 'ControlInventario/ControlInventario3.webp',
+          alt: 'Formulario de Control Inventario para registrar nuevos productos',
+          width: 750,
+          height: 641,
         },
       ],
-      type: 'Ionic · Mobile',
-      status: 'Aplicación Android',
-      title: 'App de domótica',
-      summary: 'Control móvil para luces inteligentes desde una interfaz simple y directa.',
+      type: 'Angular · Electron · Firestore',
+      status: 'Aplicación de escritorio',
+      title: 'Control Inventario',
+      summary:
+        'Aplicación de escritorio para gestión de productos, ajustes de stock e historial de movimientos con auditoría.',
       description:
-        'El proyecto resuelve la necesidad de administrar luces del hogar desde un dispositivo Android, conectando una experiencia móvil clara con acciones de control para domótica.',
-      role: 'Diseño de la interfaz móvil, estructura de la app y flujo principal de control.',
-      stack: ['Ionic', 'Angular', 'Android'],
+        'Software de escritorio construido con Angular 19, Electron y Firebase Firestore. Permite administrar productos, registrar entradas y salidas de inventario mediante transacciones atómicas y consultar el historial paginado por producto.',
+      role: 'Desarrollo full-stack de la app en Angular y Electron, modelo transaccional en Firestore y reglas de seguridad con pruebas automatizadas.',
+      stack: ['Angular 19', 'Electron', 'Firebase Firestore', 'Angular Material', 'Tailwind CSS'],
       highlights: [
-        'Interfaz enfocada en acciones rápidas para controlar luces inteligentes.',
-        'Experiencia móvil pensada para uso cotidiano y navegación sencilla.',
-        'Base técnica alineada con desarrollo web/móvil y componentes reutilizables.',
+        'Actualizaciones transaccionales en Firestore para mantener consistencia entre stock e historial de auditoría.',
+        'Reglas de seguridad y control de acceso por dispositivo validados con pruebas unitarias.',
+        'Búsqueda, paginación y empaquetado de escritorio con Electron Forge y aislamiento seguro.',
       ],
       links: [
         {
-          href: 'https://github.com/juankasobe/smartHome.git',
+          href: 'https://github.com/juankasobe/Control_Inventario',
           title: 'GitHub',
-          ariaLabel: 'Ver repositorio de la app de domótica en GitHub',
+          label: 'Ver código',
+          ariaLabel: 'Ver repositorio de Control Inventario en GitHub',
           iconClass: 'bi bi-github whiteIcon icono',
         },
       ],
-      toolIcons: [{ src: 'ionic.png', alt: 'Ionic', width: 48, height: 48 }],
+      toolIcons: [{ src: 'angular.png', alt: 'Angular', width: 48, height: 48 }],
     },
     {
       mediaClass: 'app-media',
+      ambientMedia: {
+        videoSrc: 'motion/todoapp-ambient.mp4',
+        posterSrc: 'motion/todoapp-poster.webp',
+        width: 1280,
+        height: 720,
+      },
       images: [
         {
           src: 'DoneDay/DoneDay1.webp',
-          alt: 'Pantalla principal de ToDoApp con progreso y tareas pendientes',
+          alt: 'Pantalla principal de DoneDay con progreso y tareas pendientes',
           width: 720,
           height: 1559,
         },
         {
           src: 'DoneDay/DoneDay2.webp',
-          alt: 'Formulario de ToDoApp para crear una tarea con categoría y prioridad',
+          alt: 'Formulario de DoneDay para crear una tarea con categoría y prioridad',
           width: 720,
           height: 1559,
         },
         {
           src: 'DoneDay/DoneDay3.webp',
-          alt: 'Vista de categorías de ToDoApp para organizar las tareas',
+          alt: 'Vista de categorías de DoneDay para organizar las tareas',
           width: 720,
           height: 1559,
         },
         {
           src: 'DoneDay/DoneDay4.webp',
-          alt: 'Menú lateral de ToDoApp con accesos a tareas y categorías',
+          alt: 'Menú lateral de DoneDay con accesos a tareas y categorías',
           width: 720,
           height: 1559,
         },
       ],
       type: 'Ionic · Angular · Android',
       status: 'Aplicación Android',
-      title: 'ToDoApp',
+      title: 'DoneDay',
       summary:
-        'Organizador local de tareas con progreso, prioridades, fechas límite y categorías.',
+        'Gestor local de tareas con progreso visible, prioridades, fechas límite y categorías.',
       description:
-        'Aplicación Android con Ionic y Angular que guarda las tareas localmente con SQLite. Permite crear tareas, organizarlas por categorías, filtrar por fecha límite y marcarlas como completadas.',
+        'Aplicación Android creada con Ionic y Angular que persiste las tareas localmente con SQLite. Permite crear tareas, organizarlas por categorías, filtrar por fecha límite y hacer seguimiento del avance.',
+      role: 'Diseño de interfaz móvil, flujo de tareas y persistencia local con Capacitor y SQLite.',
       stack: ['Ionic', 'Angular', 'Capacitor', 'SQLite', 'Android'],
       highlights: [
         'Tareas locales organizadas por categorías.',
@@ -345,7 +397,8 @@ export const projectsContent: ProjectsContent = {
         {
           href: 'https://github.com/juankasobe/ToDoApp',
           title: 'GitHub',
-          ariaLabel: 'Ver repositorio de ToDoApp en GitHub',
+          label: 'Ver código',
+          ariaLabel: 'Ver repositorio de DoneDay en GitHub',
           iconClass: 'bi bi-github whiteIcon icono',
         },
       ],
@@ -353,6 +406,12 @@ export const projectsContent: ProjectsContent = {
     },
     {
       mediaClass: 'app-media',
+      ambientMedia: {
+        videoSrc: 'motion/finanzas-ambient.mp4',
+        posterSrc: 'motion/finanzas-poster.webp',
+        width: 1280,
+        height: 720,
+      },
       images: [
         {
           src: 'FinanzasApp/FinanzasApp1.webp',
@@ -380,6 +439,7 @@ export const projectsContent: ProjectsContent = {
         'Seguimiento financiero local de ingresos, gastos y presupuestos mensuales por categoría.',
       description:
         'Aplicación Android offline con Kotlin y Jetpack Compose que mantiene los datos en el dispositivo. Muestra ingresos, gastos, balance neto y transacciones recientes del mes, además del estado de los presupuestos por categoría.',
+      role: 'Arquitectura Android offline-first, interfaz en Jetpack Compose y persistencia local con Room.',
       stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Android'],
       highlights: [
         'Registro local de ingresos y gastos.',
@@ -390,11 +450,53 @@ export const projectsContent: ProjectsContent = {
         {
           href: 'https://github.com/juankasobe/finanzasApp',
           title: 'GitHub',
+          label: 'Ver código',
           ariaLabel: 'Ver repositorio de FinanzasApp en GitHub',
           iconClass: 'bi bi-github whiteIcon icono',
         },
       ],
       toolIcons: [],
+    },
+    {
+      mediaClass: 'app-media',
+      ambientMedia: {
+        videoSrc: 'motion/domotica-ambient.mp4',
+        posterSrc: 'motion/domotica-poster.webp',
+        width: 1280,
+        height: 720,
+      },
+      images: [
+        {
+          src: 'app.webp',
+          alt: 'Vista de la app de domótica',
+          width: 230,
+          height: 235,
+          className: 'app-preview',
+        },
+      ],
+      type: 'Ionic · Mobile',
+      status: 'Aplicación Android',
+      title: 'App de domótica',
+      summary: 'Control móvil para luces inteligentes desde una interfaz simple y directa.',
+      description:
+        'El proyecto resuelve la necesidad de administrar luces del hogar desde un dispositivo Android, conectando una experiencia móvil clara con acciones de control para domótica.',
+      role: 'Diseño de la interfaz móvil, estructura de la app y flujo principal de control.',
+      stack: ['Ionic', 'Angular', 'Android'],
+      highlights: [
+        'Interfaz enfocada en acciones rápidas para encender, apagar y gestionar luces inteligentes.',
+        'Navegación móvil directa pensada para control cotidiano desde Android.',
+        'Estructura modular en Ionic y Angular preparada para integrar dispositivos conectados.',
+      ],
+      links: [
+        {
+          href: 'https://github.com/juankasobe/smartHome',
+          title: 'GitHub',
+          label: 'Ver código',
+          ariaLabel: 'Ver repositorio de la app de domótica en GitHub',
+          iconClass: 'bi bi-github whiteIcon icono',
+        },
+      ],
+      toolIcons: [{ src: 'ionic.png', alt: 'Ionic', width: 48, height: 48 }],
     },
   ],
 };
@@ -404,31 +506,33 @@ export const experienceContent: ExperienceContent = {
   title: 'Experiencia',
   items: [
     {
+      role: 'Soporte técnico e implementaciones Odoo',
+      company: 'Mazpartes',
+      descriptionBeforeHighlight: 'Soporte técnico y operación empresarial para ',
+      highlightedText: 'Mazpartes',
+      descriptionAfterHighlight:
+        ', combinando mantenimiento de infraestructura, operación contable en Odoo e implementaciones del sistema para empresas clientes.',
+      highlights: [
+        'Implementaciones de Odoo para otras empresas, acompañando la puesta en marcha y configuración inicial.',
+        'Operación del sistema contable Odoo en flujos diarios de gestión empresarial.',
+        'Instalación de hardware y adecuación de equipos para operación interna.',
+        'Mantenimiento técnico preventivo y correctivo para asegurar continuidad operativa.',
+      ],
+    },
+    {
       role: 'Soporte técnico de software e infraestructura',
       company: 'Incomis',
+      period: 'Feb 2023 – Ago 2023',
+      location: 'Ambato, Ecuador',
       descriptionBeforeHighlight:
         'Experiencia en soporte técnico, mantenimiento y corrección de incidencias para sistemas empresariales dentro de ',
       highlightedText: 'Incomis',
       descriptionAfterHighlight:
         ', empresa de tecnología de la información ubicada en Ambato, Ecuador.',
       highlights: [
-        'Atención de problemas relacionados con software e infraestructura.',
-        'Apoyo en mantenimiento y revisión de sistemas empresariales.',
-        'Corrección de errores reportados en entornos de uso interno.',
-      ],
-    },
-    {
-      role: 'Soporte técnico',
-      company: 'Mazpartes',
-      descriptionBeforeHighlight: 'Soporte técnico para ',
-      highlightedText: 'Mazpartes',
-      descriptionAfterHighlight:
-        ' en tareas de mantenimiento, instalación de hardware y operación del sistema contable Odoo.',
-      highlights: [
-        'Mantenimiento técnico.',
-        'Instalación de hardware.',
-        'Operación del sistema contable Odoo.',
-        'Implementaciones de Odoo para otras empresas.',
+        'Diagnóstico y resolución de incidencias de hardware, software y sistemas empresariales.',
+        'Mantenimiento preventivo y correctivo para reducir fallas en entornos internos.',
+        'Soporte técnico directo a usuarios finales, documentación de soluciones y escalamiento de casos.',
       ],
     },
   ],
@@ -438,7 +542,7 @@ export const contactContent: ContactContent = {
   kicker: 'Contacto',
   title: 'Conversemos sobre tu próxima interfaz web o móvil.',
   description:
-    'Si necesitás una aplicación clara, responsiva y conectada a datos, podés revisar mis perfiles profesionales o copiar mi correo.',
+    'Si necesitas una aplicación clara, responsiva y conectada a datos, puedes revisar mis perfiles profesionales o copiar mi correo.',
   emailLabel: 'Correo',
   email: 'juanka5200@outlook.com',
   links: [
@@ -469,7 +573,7 @@ export const contactContent: ContactContent = {
 export const footerContent: FooterContent = {
   owner: 'Juan Carlos Soberón',
   year: new Date().getFullYear(),
-  summary: 'Desarrollo web y móvil con Angular, Ionic y bases de datos.',
+  summary: 'Desarrollo web y móvil con Angular, Ionic, Odoo y bases de datos.',
   links: [
     {
       href: '#home',
@@ -477,10 +581,22 @@ export const footerContent: FooterContent = {
       ariaLabel: 'Volver al inicio del portafolio',
     },
     {
+      href: 'https://www.linkedin.com/in/juan-sober%C3%B3n-573446277',
+      label: 'LinkedIn',
+      ariaLabel: 'Ver perfil de Juan Carlos Soberón en LinkedIn',
+      external: true,
+    },
+    {
       href: 'https://github.com/juankasobe',
       label: 'GitHub',
       ariaLabel: 'Ver perfil de Juan Carlos Soberón en GitHub',
       external: true,
+    },
+    {
+      href: 'CV_Juan_Soberon.pdf',
+      label: 'CV',
+      ariaLabel: 'Descargar CV de Juan Carlos Soberón',
+      download: 'CV_Juan_Soberon.pdf',
     },
   ],
 };

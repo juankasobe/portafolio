@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { aboutContent } from '../../content/portfolio-content';
+import { createEmailCopier } from '../../shared/copy-email.helper';
 
 @Component({
   selector: 'app-about',
@@ -10,4 +11,10 @@ import { aboutContent } from '../../content/portfolio-content';
 })
 export class AboutComponent {
   protected readonly about = aboutContent;
+  private readonly emailCopier = createEmailCopier();
+  protected readonly emailCopied = this.emailCopier.copied;
+
+  protected copyEmail(): Promise<void> {
+    return this.emailCopier.copy(this.about.contactEmail);
+  }
 }

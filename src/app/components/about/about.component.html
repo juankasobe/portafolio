@@ -4,7 +4,7 @@
     <h2 class="section-title">{{ about.title }}</h2>
   </div>
 
-  <div class="about-layout">
+  <div class="about-layout reveal-on-scroll">
     <div class="about-copy">
       <p>
         {{ about.intro }}
@@ -14,16 +14,32 @@
           <li>{{ highlight }}</li>
         }
       </ul>
-      <p class="contact-text">
-        {{ about.contactEmail }}
-      </p>
+      <div class="about-email-row">
+        <p class="contact-text">
+          {{ about.contactEmail }}
+        </p>
+        <button class="copy-email-btn" type="button" (click)="copyEmail()">
+          <i class="bi bi-clipboard" aria-hidden="true"></i>
+          <span>Copiar correo</span>
+        </button>
+        <span class="copy-status" role="status" aria-live="polite">
+          @if (emailCopied()) {
+            Correo copiado
+          }
+        </span>
+      </div>
     </div>
 
     <div class="about-details">
       <div class="education-grid">
         @for (education of about.education; track education.type) {
           <div class="card cardWidth card-hover">
-            <div class="card-header text-bg-secondary">{{ education.type }}</div>
+            <div class="card-header text-bg-secondary education-header">
+              <span>{{ education.type }}</span>
+              @if (education.year) {
+                <span class="education-year">{{ education.year }}</span>
+              }
+            </div>
             <div class="card-body">
               <p class="card-text">{{ education.title }}</p>
               <p class="card-text institution">{{ education.institution }}</p>
@@ -35,8 +51,21 @@
       <div class="skills-panel">
         <h3>{{ about.skillsTitle }}</h3>
         <div class="skills-list">
-          @for (skill of about.skills; track skill.src) {
-            <img [src]="skill.src" [alt]="skill.alt" [width]="skill.width" [height]="skill.height" loading="lazy" decoding="async" class="icoProgramacion" />
+          @for (skill of about.skills; track skill.label) {
+            <span class="skill-chip">
+              @if (skill.src) {
+                <img
+                  [src]="skill.src"
+                  alt=""
+                  [width]="skill.width"
+                  [height]="skill.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="skill-icon"
+                />
+              }
+              <span>{{ skill.label }}</span>
+            </span>
           }
         </div>
       </div>

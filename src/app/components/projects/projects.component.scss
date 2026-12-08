@@ -3,7 +3,7 @@
 }
 
 .carousel-instructions {
-  margin: -8px 0 16px;
+  margin: 0;
   font-size: 0.92rem;
 }
 
@@ -83,16 +83,22 @@
   scroll-snap-stop: always;
 }
 
-.project-card {
+.project-card,
+.card-body {
   display: flex;
   flex-direction: column;
+}
+
+.project-card {
   width: 100%;
   height: 100%;
 }
 
 .project-media {
+  position: relative;
   display: grid;
   min-height: clamp(9.5rem, 20vw, 11rem);
+  overflow: hidden;
   place-items: center;
   border-bottom: 1px solid var(--line);
   background:
@@ -101,9 +107,10 @@
 }
 
 .project-image-button {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 100%;
-  min-width: 0;
   padding: 0;
   place-items: center;
   color: inherit;
@@ -135,15 +142,19 @@
 }
 
 .card-body {
-  display: flex;
   flex: 1;
-  flex-direction: column;
   padding: clamp(1rem, 2.5vw, 1.125rem);
 }
 
-.project-meta {
+.project-meta,
+.project-stack,
+.project-links {
   display: flex;
   flex-wrap: wrap;
+}
+
+.project-meta,
+.project-links {
   align-items: center;
   gap: 10px;
 }
@@ -200,7 +211,8 @@
   background: rgba(217, 164, 65, 0.08);
 }
 
-.project-detail p {
+.project-detail p,
+.project-highlights {
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -212,8 +224,6 @@
 }
 
 .project-stack {
-  display: flex;
-  flex-wrap: wrap;
   gap: 6px;
   margin-top: 14px;
 }
@@ -224,8 +234,6 @@
   margin: 14px 0 0;
   padding-left: 18px;
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.5;
 }
 
 .project-highlights li::marker {
@@ -233,9 +241,6 @@
 }
 
 .project-links {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-top: auto;
   padding-top: 16px;
 }

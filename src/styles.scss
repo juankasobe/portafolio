@@ -183,8 +183,10 @@ button:focus-visible {
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 36%),
+    var(--panel);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
 }
 
@@ -241,5 +243,220 @@ button:focus-visible {
   .card-hover:hover,
   .card-hover:focus-within {
     transform: none;
+  }
+}
+
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ambient-poster {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.ambient-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -8px 0 16px;
+}
+
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(16, 17, 20, 0.34), rgba(16, 17, 20, 0.62));
+  pointer-events: none;
+}
+
+.project-ambient-layer {
+  opacity: 0.68;
+}
+
+.desktop-media.project-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.desktop-media.project-gallery .project-image-button:first-child {
+  grid-column: 1 / -1;
+}
+
+.desktop-media.project-gallery img {
+  height: auto;
+  max-height: 155px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.desktop-media.project-gallery .project-image-button:first-child img {
+  max-height: 215px;
+}
+
+.motion-toggle,
+.copy-email-btn,
+.project-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  color: var(--ink);
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.project-link-pill {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.project-link-pill .icono {
+  width: auto;
+  height: auto;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.motion-toggle:hover,
+.copy-email-btn:hover,
+.project-link-pill:hover {
+  border-color: rgba(217, 164, 65, 0.65);
+  background: rgba(217, 164, 65, 0.14);
+}
+
+.copy-status {
+  color: var(--accent-2);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Native top-layer <dialog> entry & exit animations */
+dialog.lightbox-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.lightbox-dialog[open] {
+  opacity: 1;
+}
+
+dialog.lightbox-dialog::backdrop {
+  background-color: rgba(8, 9, 11, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.lightbox-dialog[open]::backdrop {
+  background-color: rgba(8, 9, 11, 0.9);
+}
+
+@starting-style {
+  dialog.lightbox-dialog[open] {
+    opacity: 0;
+  }
+
+  dialog.lightbox-dialog[open]::backdrop {
+    background-color: rgba(8, 9, 11, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox-dialog {
+    transform: scale(0.95);
+  }
+
+  dialog.lightbox-dialog[open] {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.lightbox-dialog[open] {
+      transform: scale(0.95);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1090;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes editorial-reveal {
+      from {
+        opacity: 0.01;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: editorial-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.lightbox-dialog,
+  dialog.lightbox-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+
+  .motion-toggle,
+  .copy-email-btn,
+  .project-link-pill {
+    transition: none;
   }
 }

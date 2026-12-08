@@ -1,13 +1,24 @@
 <section class="contact section-shell" id="contacto">
-  <div class="contact-card card">
+  <div class="contact-card card reveal-on-scroll">
     <div class="contact-copy">
       <p class="section-kicker">{{ contact.kicker }}</p>
       <h2 class="contact-title">{{ contact.title }}</h2>
       <p class="contact-description">{{ contact.description }}</p>
-      <p class="contact-email">
-        <span>{{ contact.emailLabel }}:</span>
-        <strong>{{ contact.email }}</strong>
-      </p>
+      <div class="contact-email-row">
+        <p class="contact-email">
+          <span>{{ contact.emailLabel }}:</span>
+          <strong>{{ contact.email }}</strong>
+        </p>
+        <button class="copy-email-btn" type="button" (click)="copyEmail()">
+          <i class="bi bi-clipboard" aria-hidden="true"></i>
+          <span>Copiar correo</span>
+        </button>
+        <span class="copy-status" role="status" aria-live="polite">
+          @if (emailCopied()) {
+            Correo copiado
+          }
+        </span>
+      </div>
     </div>
 
     <div class="contact-links">

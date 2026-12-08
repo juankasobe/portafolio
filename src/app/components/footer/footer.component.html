@@ -12,6 +12,7 @@
           [attr.aria-label]="link.ariaLabel"
           [attr.target]="link.external ? '_blank' : null"
           [attr.rel]="link.external ? 'noopener noreferrer' : null"
+          [attr.download]="link.download ?? null"
         >
           {{ link.label }}
         </a>

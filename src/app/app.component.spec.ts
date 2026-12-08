@@ -69,24 +69,53 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const pageText = compiled.textContent ?? '';
+    const heroText = compiled.querySelector('#home')?.textContent ?? '';
 
-    expect(pageText).toContain('Desarrollador web y móvil enfocado en Angular e Ionic');
-    expect(pageText).toContain('Angular · Ionic · MySQL');
-    expect(pageText).toContain('Apps móviles');
+    expect(heroText).toContain('Desarrollador web y móvil en Angular e Ionic');
+    expect(heroText).toContain('Angular · Ionic · Odoo · SQL');
+    expect(heroText).toContain('Apps móviles');
+    expect(heroText).toContain('Odoo & SQL');
+    expect(heroText).toContain('Ambato, Ecuador');
+    expect(heroText).not.toContain('Kotlin');
+    expect(heroText).not.toContain('Compose');
     expect(pageText).not.toContain('videojuegos');
     expect(pageText).not.toContain('Godot');
     expect(pageText).not.toContain('Mario');
+    expect(pageText).not.toContain('0996152788');
+    expect(pageText).not.toContain('SQL Server');
   });
 
-  it('should present a concrete about profile without broad claims', () => {
+  it('should present a concrete about profile with labeled skills and education years', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    const pageText = compiled.textContent ?? '';
+    const aboutText = compiled.querySelector('#about')?.textContent ?? '';
+    const skillsText = compiled.querySelector('.skills-list')?.textContent ?? '';
+    const odooLogo = compiled.querySelector<HTMLImageElement>('.skills-list img[src="odoo.png"]');
 
-    expect(pageText).toContain('interfaces claras, responsivas y mantenibles');
-    expect(pageText).toContain('Angular e Ionic');
-    expect(pageText).toContain('Ingeniería en Ciencias de la Computación');
+    expect(aboutText).toContain('herramientas de IA en el flujo de desarrollo');
+    expect(aboutText).toContain('Angular e Ionic');
+    expect(aboutText).toContain('Ingeniería en Ciencias de la Computación');
+    expect(aboutText).toContain('2024');
+    expect(aboutText).not.toContain('Kotlin');
+    expect(aboutText).not.toContain('Compose');
+    expect(aboutText).not.toContain('SQL Server');
+
+    expect(skillsText).toContain('Angular');
+    expect(skillsText).toContain('Ionic');
+    expect(skillsText).toContain('Odoo');
+    expect(skillsText).toContain('Flujos con IA');
+    expect(skillsText).toContain('SQLite');
+    expect(skillsText).not.toContain('Desarrollo con IA');
+    expect(skillsText).not.toContain('Agentes de IA');
+    expect(skillsText).not.toContain('Kotlin');
+    expect(skillsText).not.toContain('Compose');
+    expect(skillsText).not.toContain('SQL Server');
+
+    expect(odooLogo).not.toBeNull();
+    expect(odooLogo?.getAttribute('width')).toBe('96');
+    expect(odooLogo?.getAttribute('height')).toBe('96');
+    expect(odooLogo?.getAttribute('loading')).toBe('lazy');
   });
 
   it('should render skills below the education cards in the about details column', () => {
@@ -111,13 +140,14 @@ describe('AppComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const pageText = compiled.textContent ?? '';
 
-    expect(pageText).toContain('soporte técnico, mantenimiento y corrección de incidencias');
-    expect(pageText).toContain('software e infraestructura');
-    expect(pageText).toContain('sistemas empresariales');
     expect(pageText).toContain('Mazpartes');
-    expect(pageText).toContain('Instalación de hardware');
-    expect(pageText).toContain('Operación del sistema contable Odoo');
     expect(pageText).toContain('Implementaciones de Odoo para otras empresas');
+    expect(pageText).toContain('Operación del sistema contable Odoo');
+    expect(pageText).toContain('Instalación de hardware');
+    expect(pageText).toContain('Incomis');
+    expect(pageText).toContain('Feb 2023 – Ago 2023');
+    expect(pageText).toContain('soporte técnico, mantenimiento y corrección de incidencias');
+    expect(pageText).toContain('hardware, software y sistemas empresariales');
   });
 
   it('should explain the domotics project value and stack', () => {
@@ -126,7 +156,7 @@ describe('AppComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const pageText = compiled.textContent ?? '';
     const projectLink = compiled.querySelector(
-      'a[aria-label="Ver repositorio de la app de domótica en GitHub"]'
+      'a.project-link-pill[aria-label="Ver repositorio de la app de domótica en GitHub"]'
     ) as HTMLAnchorElement | null;
 
     expect(pageText).toContain('Control móvil para luces inteligentes');
@@ -134,9 +164,8 @@ describe('AppComponent', () => {
     expect(pageText).toContain('Ionic');
     expect(pageText).toContain('Angular');
     expect(projectLink).not.toBeNull();
-    expect(projectLink?.getAttribute('href')).toBe(
-      'https://github.com/juankasobe/smartHome.git'
-    );
+    expect(projectLink?.textContent).toContain('Ver código');
+    expect(projectLink?.getAttribute('href')).toBe('https://github.com/juankasobe/smartHome');
   });
 
   it('should render projects in an accessible manually controlled carousel', () => {
@@ -158,7 +187,7 @@ describe('AppComponent', () => {
     expect(carousel?.getAttribute('aria-live')).toBe('off');
     expect(carousel?.getAttribute('tabindex')).toBe('0');
     expect(compiled.querySelector('.projects-track')?.tagName).toBe('OL');
-    expect(slides.length).toBe(3);
+    expect(slides.length).toBe(4);
     expect(slides[0]?.getAttribute('id')).toBe('project-0');
     expect(slides[0]?.querySelector('article')?.getAttribute('aria-roledescription')).toBe(
       'diapositiva'
@@ -174,47 +203,50 @@ describe('AppComponent', () => {
     expect(controls[1]?.disabled).toBeFalse();
   });
 
-  it('should render the verified Android project details and public repositories', () => {
+  it('should render the verified desktop and Android project details and public repositories', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const projectCards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
-    const toDoAppCard = projectCards.find((card) =>
-      card.querySelector('.card-title')?.textContent?.includes('ToDoApp')
-    );
-    const finanzasAppCard = projectCards.find((card) =>
-      card.querySelector('.card-title')?.textContent?.includes('FinanzasApp')
-    );
+    const inventoryCard = projectCards[0];
+    const doneDayCard = projectCards[1];
+    const finanzasAppCard = projectCards[2];
+    const domoticaCard = projectCards[3];
 
-    expect(toDoAppCard).toBeDefined();
-    expect(toDoAppCard?.textContent).toContain('Organizador local de tareas');
-    expect(toDoAppCard?.textContent).toContain('Progreso visible, prioridades y fechas límite');
-    expect(toDoAppCard?.textContent).toContain('Marcado de tareas completadas y filtros por fecha');
-    expect(toDoAppCard?.textContent).toContain('Capacitor');
-    expect(toDoAppCard?.textContent).toContain('SQLite');
-    expect(toDoAppCard?.querySelector('.project-detail')).toBeNull();
+    expect(projectCards.length).toBe(4);
     expect(
-      toDoAppCard
-        ?.querySelector('a[aria-label="Ver repositorio de ToDoApp en GitHub"]')
+      projectCards.every(
+        (card) =>
+          card.querySelector('.project-detail')?.textContent?.includes('Rol') &&
+          card.querySelector('.project-link-pill')?.textContent?.includes('Ver código')
+      )
+    ).toBeTrue();
+
+    expect(inventoryCard?.querySelector('.card-title')?.textContent).toContain('Control Inventario');
+    expect(inventoryCard?.textContent).toContain('gestión de productos, ajustes de stock');
+    expect(inventoryCard?.textContent).toContain('Angular 19');
+    expect(inventoryCard?.textContent).toContain('Electron');
+    expect(inventoryCard?.textContent).toContain('Firebase Firestore');
+    expect(
+      inventoryCard
+        ?.querySelector('a[aria-label="Ver repositorio de Control Inventario en GitHub"]')
         ?.getAttribute('href')
-    ).toBe('https://github.com/juankasobe/ToDoApp');
-    const toDoAppImages = Array.from(
-      toDoAppCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
+    ).toBe('https://github.com/juankasobe/Control_Inventario');
+    const inventoryImages = Array.from(
+      inventoryCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
     );
-    expect(toDoAppImages.map((image) => image.getAttribute('src'))).toEqual([
-      'DoneDay/DoneDay1.webp',
-      'DoneDay/DoneDay2.webp',
-      'DoneDay/DoneDay3.webp',
-      'DoneDay/DoneDay4.webp',
+    expect(inventoryImages.map((image) => image.getAttribute('src'))).toEqual([
+      'ControlInventario/ControlInventario1.webp',
+      'ControlInventario/ControlInventario2.webp',
+      'ControlInventario/ControlInventario3.webp',
     ]);
-    expect(toDoAppImages.map((image) => image.getAttribute('alt'))).toEqual([
-      'Pantalla principal de ToDoApp con progreso y tareas pendientes',
-      'Formulario de ToDoApp para crear una tarea con categoría y prioridad',
-      'Vista de categorías de ToDoApp para organizar las tareas',
-      'Menú lateral de ToDoApp con accesos a tareas y categorías',
+    expect(inventoryImages.map((image) => image.getAttribute('alt'))).toEqual([
+      'Listado principal de Control Inventario con búsqueda, stock actual y paginación',
+      'Panel de ajuste de stock en Control Inventario con factura, fecha y tipo de operación',
+      'Formulario de Control Inventario para registrar nuevos productos',
     ]);
 
-    expect(finanzasAppCard).toBeDefined();
+    expect(finanzasAppCard?.querySelector('.card-title')?.textContent).toContain('FinanzasApp');
     expect(finanzasAppCard?.textContent).toContain('Seguimiento financiero local');
     expect(finanzasAppCard?.textContent).toContain('Registro local de ingresos y gastos');
     expect(finanzasAppCard?.textContent).toContain('Balance neto y transacciones recientes del mes');
@@ -223,7 +255,6 @@ describe('AppComponent', () => {
     );
     expect(finanzasAppCard?.textContent).toContain('Jetpack Compose');
     expect(finanzasAppCard?.textContent).toContain('Room');
-    expect(finanzasAppCard?.querySelector('.project-detail')).toBeNull();
     expect(
       finanzasAppCard
         ?.querySelector('a[aria-label="Ver repositorio de FinanzasApp en GitHub"]')
@@ -242,6 +273,35 @@ describe('AppComponent', () => {
       'Pantalla de transacciones de FinanzasApp para registrar movimientos',
       'Pantalla de categorías de FinanzasApp con categorías integradas',
     ]);
+
+    expect(doneDayCard?.querySelector('.card-title')?.textContent).toContain('DoneDay');
+    expect(doneDayCard?.textContent).toContain('Gestor local de tareas');
+    expect(doneDayCard?.textContent).toContain('Progreso visible, prioridades y fechas límite');
+    expect(doneDayCard?.textContent).toContain('Marcado de tareas completadas y filtros por fecha');
+    expect(doneDayCard?.textContent).toContain('Capacitor');
+    expect(doneDayCard?.textContent).toContain('SQLite');
+    expect(
+      doneDayCard
+        ?.querySelector('a[aria-label="Ver repositorio de DoneDay en GitHub"]')
+        ?.getAttribute('href')
+    ).toBe('https://github.com/juankasobe/ToDoApp');
+    const doneDayImages = Array.from(
+      doneDayCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
+    );
+    expect(doneDayImages.map((image) => image.getAttribute('src'))).toEqual([
+      'DoneDay/DoneDay1.webp',
+      'DoneDay/DoneDay2.webp',
+      'DoneDay/DoneDay3.webp',
+      'DoneDay/DoneDay4.webp',
+    ]);
+    expect(doneDayImages.map((image) => image.getAttribute('alt'))).toEqual([
+      'Pantalla principal de DoneDay con progreso y tareas pendientes',
+      'Formulario de DoneDay para crear una tarea con categoría y prioridad',
+      'Vista de categorías de DoneDay para organizar las tareas',
+      'Menú lateral de DoneDay con accesos a tareas y categorías',
+    ]);
+
+    expect(domoticaCard?.querySelector('.card-title')?.textContent).toContain('App de domótica');
   });
 
   it('should expose each project screenshot as an accessible image button', () => {
@@ -250,23 +310,26 @@ describe('AppComponent', () => {
       compiled.querySelectorAll<HTMLButtonElement>('.project-image-button')
     );
 
-    expect(imageButtons.length).toBe(8);
+    expect(imageButtons.length).toBe(11);
     expect(imageButtons[0]?.type).toBe('button');
     expect(imageButtons[0]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 1 de App de domótica'
+      'Abrir imagen 1 de 3 de Control Inventario'
     );
-    expect(imageButtons[1]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 4 de ToDoApp'
+    expect(imageButtons[3]?.getAttribute('aria-label')).toContain(
+      'Abrir imagen 1 de 4 de DoneDay'
     );
     expect(imageButtons[7]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 3 de 3 de FinanzasApp'
+      'Abrir imagen 1 de 3 de FinanzasApp'
+    );
+    expect(imageButtons[10]?.getAttribute('aria-label')).toContain(
+      'Abrir imagen 1 de 1 de App de domótica'
     );
   });
 
   it('should open the selected screenshot with project and image context', () => {
     const { fixture, compiled } = renderPortfolio();
     const imageButton = compiled.querySelector<HTMLButtonElement>(
-      '.project-image-button[aria-label^="Abrir imagen 2 de 4 de ToDoApp"]'
+      '.project-image-button[aria-label^="Abrir imagen 2 de 4 de DoneDay"]'
     );
 
     imageButton?.click();
@@ -281,18 +344,18 @@ describe('AppComponent', () => {
     expect(dialog?.getAttribute('closedby')).toBe('any');
     expect(dialog?.hasAttribute('role')).toBeFalse();
     expect(dialog?.hasAttribute('aria-modal')).toBeFalse();
-    expect(dialog?.textContent).toContain('ToDoApp');
+    expect(dialog?.textContent).toContain('DoneDay');
     expect(dialog?.textContent).toContain('Imagen 2 de 4');
     expect(image?.getAttribute('src')).toBe('DoneDay/DoneDay2.webp');
     expect(image?.getAttribute('alt')).toBe(
-      'Formulario de ToDoApp para crear una tarea con categoría y prioridad'
+      'Formulario de DoneDay para crear una tarea con categoría y prioridad'
     );
   });
 
   it('should navigate images within the active project and disable boundary controls', () => {
     const { fixture, compiled } = renderPortfolio();
     const imageButton = compiled.querySelector<HTMLButtonElement>(
-      '.project-image-button[aria-label^="Abrir imagen 1 de 4 de ToDoApp"]'
+      '.project-image-button[aria-label^="Abrir imagen 1 de 4 de DoneDay"]'
     );
 
     imageButton?.click();
@@ -301,10 +364,10 @@ describe('AppComponent', () => {
     const dialog = compiled.querySelector<HTMLDialogElement>('dialog.lightbox-dialog');
     const image = dialog?.querySelector<HTMLImageElement>('.lightbox-image');
     const previousButton = dialog?.querySelector<HTMLButtonElement>(
-      '.lightbox-arrow[aria-label="Mostrar imagen anterior de ToDoApp"]'
+      '.lightbox-arrow[aria-label="Mostrar imagen anterior de DoneDay"]'
     );
     const nextButton = dialog?.querySelector<HTMLButtonElement>(
-      '.lightbox-arrow[aria-label="Mostrar imagen siguiente de ToDoApp"]'
+      '.lightbox-arrow[aria-label="Mostrar imagen siguiente de DoneDay"]'
     );
 
     expect(previousButton?.disabled).toBeTrue();
@@ -387,6 +450,10 @@ describe('AppComponent', () => {
     ) as HTMLAnchorElement | null;
 
     expect(contact?.textContent).toContain('Conversemos sobre tu próxima interfaz web o móvil');
+    expect(contact?.textContent).toContain('necesitas');
+    expect(contact?.textContent).toContain('puedes');
+    expect(contact?.textContent).not.toContain('necesitás');
+    expect(contact?.textContent).not.toContain('podés');
     expect(contact?.textContent).not.toContain('Escribirme por correo');
     expect(emailText?.textContent).toContain('juanka5200@outlook.com');
     expect(mailtoLinks.length).toBe(0);
@@ -412,8 +479,11 @@ describe('AppComponent', () => {
     expect(footer?.textContent).toContain('Desarrollo web y móvil');
     expect(footerLinks.map((link) => link.getAttribute('href'))).toEqual([
       '#home',
+      'https://www.linkedin.com/in/juan-sober%C3%B3n-573446277',
       'https://github.com/juankasobe',
+      'CV_Juan_Soberon.pdf',
     ]);
+    expect(footerLinks[3]?.getAttribute('download')).toBe('CV_Juan_Soberon.pdf');
   });
 
   it('should not render mailto links anywhere in the app', () => {
@@ -506,5 +576,56 @@ describe('AppComponent', () => {
     expect(compiled.querySelector('#experiencia')?.textContent).toContain(
       'dentro de Incomis, empresa de tecnología'
     );
+  });
+
+  it('should render the hero ambient video with poster, pause control, and scroll progress indicator', () => {
+    const { fixture, compiled } = renderPortfolio();
+    const scrollProgress = compiled.querySelector<HTMLElement>('.scroll-progress');
+    const heroVideo = compiled.querySelector<HTMLVideoElement>('#home .hero-ambient video');
+    const motionToggle = compiled.querySelector<HTMLButtonElement>('#home .motion-toggle');
+
+    expect(scrollProgress?.getAttribute('aria-hidden')).toBe('true');
+    expect(heroVideo).not.toBeNull();
+    expect(heroVideo?.getAttribute('loading')).toBeNull();
+    expect(heroVideo?.getAttribute('width')).toBe('1280');
+    expect(heroVideo?.getAttribute('height')).toBe('720');
+    expect(heroVideo?.getAttribute('poster')).toBe('motion/hero-poster.webp');
+    expect(heroVideo?.muted).toBeTrue();
+    expect(heroVideo?.loop).toBeTrue();
+    expect(heroVideo?.playsInline).toBeTrue();
+
+    expect(motionToggle?.textContent).toContain('Pausar fondo');
+    motionToggle?.click();
+    fixture.detectChanges();
+    expect(motionToggle?.textContent).toContain('Reproducir fondo');
+  });
+
+  it('should copy the contact email via button without mailto links', async () => {
+    const { fixture, compiled } = renderPortfolio();
+    const originalDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const writeTextSpy = jasmine.createSpy('writeText').and.resolveTo();
+
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: writeTextSpy },
+    });
+
+    try {
+      const copyButton = compiled.querySelector<HTMLButtonElement>('#contacto .copy-email-btn');
+      const status = compiled.querySelector<HTMLElement>('#contacto .copy-status');
+
+      expect(copyButton).not.toBeNull();
+      copyButton?.click();
+      await Promise.resolve();
+      fixture.detectChanges();
+
+      expect(writeTextSpy).toHaveBeenCalledOnceWith('juanka5200@outlook.com');
+      expect(status?.textContent?.trim()).toBe('Correo copiado');
+      expect(compiled.querySelectorAll('a[href^="mailto:"]').length).toBe(0);
+    } finally {
+      if (originalDescriptor) {
+        Object.defineProperty(navigator, 'clipboard', originalDescriptor);
+      }
+    }
   });
 });

@@ -4,11 +4,20 @@
             <h2 class="section-title">{{ projects.title }}</h2>
       </div>
 
-      <p id="projects-carousel-instructions" class="carousel-instructions">
-            Desplázate horizontalmente o usa los controles para explorar los proyectos.
-      </p>
+      <div class="projects-toolbar">
+            <p id="projects-carousel-instructions" class="carousel-instructions">
+                  Desplázate horizontalmente o usa los controles para explorar los proyectos.
+            </p>
+            <button
+                  class="motion-toggle"
+                  type="button"
+                  (click)="toggleAmbientMotion()">
+                  <i [class]="ambientPaused() ? 'bi bi-play-fill' : 'bi bi-pause-fill'" aria-hidden="true"></i>
+                  <span>{{ ambientPaused() ? 'Reproducir fondos' : 'Pausar fondos' }}</span>
+            </button>
+      </div>
 
-      <div class="projects-carousel-shell">
+      <div class="projects-carousel-shell reveal-on-scroll">
       <div class="projects-carousel-controls" role="group" aria-label="Controles del carrusel de proyectos">
             <button
                   class="carousel-arrow"
@@ -53,6 +62,25 @@
                   <div
                         class="project-media {{ project.mediaClass }}"
                         [class.project-gallery]="project.images.length > 1">
+                        @if (project.ambientMedia; as media) {
+                              <div class="ambient-layer project-ambient-layer" aria-hidden="true">
+                                    <div class="ambient-poster" [style.background-image]="'url(' + media.posterSrc + ')'"></div>
+                                    <video
+                                          class="ambient-video project-ambient-video"
+                                          [appAmbientVideo]="media.videoSrc"
+                                          [ambientLazy]="true"
+                                          [ambientPaused]="ambientPaused()"
+                                          [poster]="media.posterSrc"
+                                          [width]="media.width"
+                                          [height]="media.height"
+                                          [attr.loading]="'lazy'"
+                                          preload="none"
+                                          muted
+                                          loop
+                                          playsinline
+                                    ></video>
+                              </div>
+                        }
                         @for (image of project.images; track image.src) {
                               <button
                                     class="project-image-button"
@@ -93,8 +121,9 @@
 
                         <div class="project-links">
                               @for (link of project.links; track link.href) {
-                                    <a [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noopener noreferrer">
+                                    <a class="project-link-pill" [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noopener noreferrer">
                                           <i [class]="link.iconClass" aria-hidden="true"></i>
+                                          <span>{{ link.label }}</span>
                                     </a>
                               }
                               @for (icon of project.toolIcons; track icon.src) {

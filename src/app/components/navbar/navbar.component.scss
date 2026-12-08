@@ -65,6 +65,7 @@
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 42px;
@@ -73,6 +74,20 @@
   font-size: 0.95rem;
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+.nav-link.is-active {
+  color: var(--accent);
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
 }
 
 .navbar-toggler {

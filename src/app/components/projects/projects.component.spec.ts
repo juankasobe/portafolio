@@ -81,7 +81,7 @@ describe('ProjectsComponent', () => {
     spyOn(carousel, 'getBoundingClientRect').and.returnValue({ left: 0 } as DOMRect);
     slides.forEach((slide, index) => {
       spyOn(slide, 'getBoundingClientRect').and.returnValue({
-        left: (index - 2) * 400,
+        left: (index - 3) * 400,
       } as DOMRect);
     });
 
@@ -97,5 +97,35 @@ describe('ProjectsComponent', () => {
 
     expect(prevButton.disabled).toBeTrue();
     expect(nextButton.disabled).toBeFalse();
+  });
+
+  it('renders lazy ambient videos and toggles project background playback', () => {
+    const videos = Array.from(
+      compiled.querySelectorAll<HTMLVideoElement>('.project-ambient-video')
+    );
+    const toggleButton = compiled.querySelector<HTMLButtonElement>('.motion-toggle')!;
+
+    expect(videos.length).toBe(4);
+    expect(
+      videos.every(
+        (video) =>
+          video.getAttribute('loading') === 'lazy' &&
+          video.getAttribute('width') === '1280' &&
+          video.getAttribute('height') === '720' &&
+          Boolean(video.getAttribute('poster')?.endsWith('.webp')) &&
+          video.muted &&
+          video.loop &&
+          video.playsInline
+      )
+    ).toBeTrue();
+
+    expect(toggleButton.textContent).toContain('Pausar fondos');
+    toggleButton.click();
+    fixture.detectChanges();
+    expect(toggleButton.textContent).toContain('Reproducir fondos');
+
+    toggleButton.click();
+    fixture.detectChanges();
+    expect(toggleButton.textContent).toContain('Pausar fondos');
   });
 });

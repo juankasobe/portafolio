@@ -11,11 +11,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { projectsContent } from '../../content/portfolio-content';
+import { AmbientVideoDirective } from '../../shared/ambient-video.directive';
 import { ProjectLightboxComponent } from './project-lightbox/project-lightbox.component';
 
 @Component({
   selector: 'app-projects',
-  imports: [ProjectLightboxComponent],
+  imports: [ProjectLightboxComponent, AmbientVideoDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +25,7 @@ export class ProjectsComponent {
   protected readonly projects = projectsContent;
   protected readonly currentProjectIndex = signal(0);
   protected readonly carouselAtEnd = signal(false);
+  protected readonly ambientPaused = signal(false);
 
   private readonly ngZone = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);
@@ -65,6 +67,10 @@ export class ProjectsComponent {
         }
       });
     });
+  }
+
+  public toggleAmbientMotion(): void {
+    this.ambientPaused.update((paused) => !paused);
   }
 
   public moveProject(direction: -1 | 1): void {

@@ -1,4 +1,23 @@
 <section class="hero section-shell" id="home">
+    <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-layer hero-ambient-layer">
+            <div class="ambient-poster" [style.background-image]="'url(' + hero.ambientMedia.posterSrc + ')'"></div>
+            <video
+                class="ambient-video"
+                [appAmbientVideo]="hero.ambientMedia.videoSrc"
+                [ambientLazy]="false"
+                [ambientPaused]="backgroundPaused()"
+                [poster]="hero.ambientMedia.posterSrc"
+                [width]="hero.ambientMedia.width"
+                [height]="hero.ambientMedia.height"
+                preload="metadata"
+                muted
+                loop
+                playsinline
+            ></video>
+        </div>
+    </div>
+
     <div class="hero-grid">
         <div class="hero-photo-wrap">
             <img [src]="hero.photo.src" [alt]="hero.photo.alt" [width]="hero.photo.width" [height]="hero.photo.height" fetchpriority="high" class="imgPersonal" />
@@ -27,6 +46,16 @@
                 @for (metric of hero.focusMetrics; track metric) {
                     <span>{{ metric }}</span>
                 }
+            </div>
+            <div class="hero-motion-row">
+                <button
+                    class="motion-toggle"
+                    type="button"
+                    (click)="toggleBackgroundMotion()"
+                >
+                    <i [class]="backgroundPaused() ? 'bi bi-play-fill' : 'bi bi-pause-fill'" aria-hidden="true"></i>
+                    <span>{{ backgroundPaused() ? 'Reproducir fondo' : 'Pausar fondo' }}</span>
+                </button>
             </div>
         </div>
     </div>

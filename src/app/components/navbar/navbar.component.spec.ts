@@ -41,7 +41,8 @@ describe('NavbarComponent', () => {
       '#experiencia',
       '#contacto',
     ]);
-    expect(links.every((link) => !link.hasAttribute('aria-current'))).toBeTrue();
+    expect(links[0]?.getAttribute('aria-current')).toBe('location');
+    expect(links.slice(1).every((link) => !link.hasAttribute('aria-current'))).toBeTrue();
   });
 
   it('opens and closes the mobile menu from the toggle button', () => {
@@ -86,6 +87,21 @@ describe('NavbarComponent', () => {
 
     expect(viewportScroller.scrollToAnchor).toHaveBeenCalledOnceWith('about');
     expect(component.menuOpen).toBeFalse();
+    expect(aboutLink.getAttribute('aria-current')).toBe('location');
+  });
+
+  it('updates aria-current when setActiveSection is called', () => {
+    component.setActiveSection('proyectos');
+    fixture.detectChanges();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('.nav-link')
+    ) as HTMLAnchorElement[];
+    const projectsLink = links.find((link) => link.getAttribute('href') === '#proyectos');
+
+    expect(projectsLink?.getAttribute('aria-current')).toBe('location');
+    expect(projectsLink?.classList).toContain('is-active');
+    expect(links[0]?.hasAttribute('aria-current')).toBeFalse();
   });
 
   it('exposes an accessible navigation landmark label', () => {

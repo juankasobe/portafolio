@@ -31,7 +31,13 @@
       <ul class="navbar-nav">
         @for (link of navbar.links; track link.fragment) {
           <li class="nav-item">
-            <a class="nav-link" [href]="link.href" (click)="onClick(link.fragment, $event)">
+            <a
+              class="nav-link"
+              [class.is-active]="activeSection() === link.fragment"
+              [attr.aria-current]="activeSection() === link.fragment ? 'location' : null"
+              [href]="link.href"
+              (click)="onClick(link.fragment, $event)"
+            >
               {{ link.label }}
             </a>
           </li>
