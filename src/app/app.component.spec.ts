@@ -187,7 +187,7 @@ describe('AppComponent', () => {
     expect(carousel?.getAttribute('aria-live')).toBe('off');
     expect(carousel?.getAttribute('tabindex')).toBe('0');
     expect(compiled.querySelector('.projects-track')?.tagName).toBe('OL');
-    expect(slides.length).toBe(4);
+    expect(slides.length).toBe(5);
     expect(slides[0]?.getAttribute('id')).toBe('project-0');
     expect(slides[0]?.querySelector('article')?.getAttribute('aria-roledescription')).toBe(
       'diapositiva'
@@ -208,12 +208,13 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const projectCards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
-    const inventoryCard = projectCards[0];
-    const doneDayCard = projectCards[1];
-    const finanzasAppCard = projectCards[2];
-    const domoticaCard = projectCards[3];
+    const runbookCard = projectCards[0];
+    const inventoryCard = projectCards[1];
+    const doneDayCard = projectCards[2];
+    const finanzasAppCard = projectCards[3];
+    const domoticaCard = projectCards[4];
 
-    expect(projectCards.length).toBe(4);
+    expect(projectCards.length).toBe(5);
     expect(
       projectCards.every(
         (card) =>
@@ -221,6 +222,36 @@ describe('AppComponent', () => {
           card.querySelector('.project-link-pill')?.textContent?.includes('Ver código')
       )
     ).toBeTrue();
+
+    expect(runbookCard?.querySelector('.card-title')?.textContent).toContain('Runbook');
+    expect(runbookCard?.textContent).toContain('Base de conocimiento operativa de TI y Odoo');
+    expect(runbookCard?.textContent).toContain('Angular 19');
+    expect(runbookCard?.textContent).toContain('Firebase Firestore');
+    expect(runbookCard?.textContent).toContain('Firebase Auth');
+    expect(runbookCard?.textContent).toContain('Netlify');
+    expect(
+      runbookCard
+        ?.querySelector('a[aria-label="Ver repositorio de Runbook en GitHub"]')
+        ?.getAttribute('href')
+    ).toBe('https://github.com/juankasobe/runbook');
+    expect(
+      runbookCard
+        ?.querySelector('a[aria-label="Abrir aplicación Runbook en vivo"]')
+        ?.getAttribute('href')
+    ).toBe('https://runbook-notes.netlify.app');
+    const runbookImages = Array.from(
+      runbookCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
+    );
+    expect(runbookImages.map((image) => image.getAttribute('src'))).toEqual([
+      'Runbook/Runbook1.webp',
+      'Runbook/Runbook2.webp',
+      'Runbook/Runbook3.webp',
+    ]);
+    expect(runbookImages.map((image) => image.getAttribute('alt'))).toEqual([
+      'Catálogo público de Runbook con búsqueda, filtros por sección y guías operativas',
+      'Vista de detalle de Runbook con síntoma, causa raíz, pasos y bloque de comandos',
+      'Panel Admin Studio de Runbook en modo demo local para gestionar guías y borradores',
+    ]);
 
     expect(inventoryCard?.querySelector('.card-title')?.textContent).toContain('Control Inventario');
     expect(inventoryCard?.textContent).toContain('gestión de productos, ajustes de stock');
@@ -310,18 +341,21 @@ describe('AppComponent', () => {
       compiled.querySelectorAll<HTMLButtonElement>('.project-image-button')
     );
 
-    expect(imageButtons.length).toBe(11);
+    expect(imageButtons.length).toBe(14);
     expect(imageButtons[0]?.type).toBe('button');
     expect(imageButtons[0]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 3 de Control Inventario'
+      'Abrir imagen 1 de 3 de Runbook'
     );
     expect(imageButtons[3]?.getAttribute('aria-label')).toContain(
+      'Abrir imagen 1 de 3 de Control Inventario'
+    );
+    expect(imageButtons[6]?.getAttribute('aria-label')).toContain(
       'Abrir imagen 1 de 4 de DoneDay'
     );
-    expect(imageButtons[7]?.getAttribute('aria-label')).toContain(
+    expect(imageButtons[10]?.getAttribute('aria-label')).toContain(
       'Abrir imagen 1 de 3 de FinanzasApp'
     );
-    expect(imageButtons[10]?.getAttribute('aria-label')).toContain(
+    expect(imageButtons[13]?.getAttribute('aria-label')).toContain(
       'Abrir imagen 1 de 1 de App de domótica'
     );
   });

@@ -302,6 +302,66 @@ export const projectsContent: ProjectsContent = {
       },
       images: [
         {
+          src: 'Runbook/Runbook1.webp',
+          alt: 'Catálogo público de Runbook con búsqueda, filtros por sección y guías operativas',
+          width: 1024,
+          height: 640,
+        },
+        {
+          src: 'Runbook/Runbook2.webp',
+          alt: 'Vista de detalle de Runbook con síntoma, causa raíz, pasos y bloque de comandos',
+          width: 1024,
+          height: 640,
+        },
+        {
+          src: 'Runbook/Runbook3.webp',
+          alt: 'Panel Admin Studio de Runbook en modo demo local para gestionar guías y borradores',
+          width: 1024,
+          height: 640,
+        },
+      ],
+      type: 'Angular · Firebase · Web',
+      status: 'Aplicación web',
+      title: 'Runbook',
+      summary:
+        'Base de conocimiento operativa de TI y Odoo con búsqueda instantánea, guías paso a paso y panel de administración.',
+      description:
+        'Aplicación web construida con Angular 19 y Firebase (Cloud Firestore y Auth) bajo arquitectura de puertos y adaptadores. Incluye catálogo público con búsqueda insensible a acentos, guías interactivas con progreso persistente y Admin Studio con modo demo aislado.',
+      role: 'Arquitectura Ports & Adapters en Angular 19, reglas de seguridad en Firestore, tema editorial claro/oscuro y despliegue endurecido en Netlify.',
+      stack: ['Angular 19', 'Firebase Firestore', 'Firebase Auth', 'TypeScript', 'Netlify'],
+      highlights: [
+        'Catálogo público con búsqueda instantánea, filtros por categoría y etiquetas, y atajos de teclado.',
+        'Guías interactivas con checklist persistente, bloques de comandos copiables y tabla de contenidos.',
+        'Admin Studio protegido con Google Sign-In, reglas estrictas en Firestore y modo demo local aislado.',
+      ],
+      links: [
+        {
+          href: 'https://github.com/juankasobe/runbook',
+          title: 'GitHub',
+          label: 'Ver código',
+          ariaLabel: 'Ver repositorio de Runbook en GitHub',
+          iconClass: 'bi bi-github whiteIcon icono',
+        },
+        {
+          href: 'https://runbook-notes.netlify.app',
+          title: 'Demo en vivo',
+          label: 'Ver demo',
+          ariaLabel: 'Abrir aplicación Runbook en vivo',
+          iconClass: 'bi bi-box-arrow-up-right whiteIcon icono',
+        },
+      ],
+      toolIcons: [{ src: 'angular.png', alt: 'Angular', width: 48, height: 48 }],
+    },
+    {
+      mediaClass: 'desktop-media',
+      ambientMedia: {
+        videoSrc: 'motion/hero-ambient.mp4',
+        posterSrc: 'motion/hero-poster.webp',
+        width: 1280,
+        height: 720,
+      },
+      images: [
+        {
           src: 'ControlInventario/ControlInventario1.webp',
           alt: 'Listado principal de Control Inventario con búsqueda, stock actual y paginación',
           width: 1024,

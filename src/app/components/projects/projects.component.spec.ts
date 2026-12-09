@@ -81,7 +81,7 @@ describe('ProjectsComponent', () => {
     spyOn(carousel, 'getBoundingClientRect').and.returnValue({ left: 0 } as DOMRect);
     slides.forEach((slide, index) => {
       spyOn(slide, 'getBoundingClientRect').and.returnValue({
-        left: (index - 3) * 400,
+        left: (index - (slides.length - 1)) * 400,
       } as DOMRect);
     });
 
@@ -105,7 +105,7 @@ describe('ProjectsComponent', () => {
     );
     const toggleButton = compiled.querySelector<HTMLButtonElement>('.motion-toggle')!;
 
-    expect(videos.length).toBe(4);
+    expect(videos.length).toBe(5);
     expect(
       videos.every(
         (video) =>
