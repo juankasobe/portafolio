@@ -302,6 +302,66 @@ export const projectsContent: ProjectsContent = {
       },
       images: [
         {
+          src: 'ChromaColor/ChromaColor1.webp',
+          alt: 'Estudio ChromaColor con vista previa en vivo, resumen de armonía cromática y barra flotante de acciones',
+          width: 1024,
+          height: 640,
+        },
+        {
+          src: 'ChromaColor/ChromaColor2.webp',
+          alt: 'Panel inspector de ChromaColor con motor OKLCH y auditoría de contraste WCAG 2.1 en tiempo real',
+          width: 1024,
+          height: 640,
+        },
+        {
+          src: 'ChromaColor/ChromaColor3.webp',
+          alt: 'Modal de exportación de ChromaColor en modo oscuro con variables CSS OKLCH y opciones para Tailwind v4',
+          width: 1024,
+          height: 640,
+        },
+      ],
+      type: 'Angular · OKLCH · Gemini AI',
+      status: 'Aplicación web',
+      title: 'ChromaColor',
+      summary:
+        'Estudio interactivo de colorimetría OKLCH y design tokens con vista previa en vivo, auditoría WCAG y soporte de Gemini AI.',
+      description:
+        'Aplicación web construida con Angular 22 (Standalone y Signals), Tailwind CSS v4 y un motor perceptual OKLCH en TypeScript. Permite generar escalas 50–950, probar tokens semánticos claro/oscuro en una landing interactiva, auditar contraste WCAG 2.1 con corrección en un clic y exportar a CSS, Tailwind v4 o URL compartible.',
+      role: 'Arquitectura en Angular 22 con Signals, motor OKLCH desacoplado en TypeScript, auditoría WCAG 2.1 en tiempo real e integración segura de Gemini AI con Netlify Functions.',
+      stack: ['Angular 22', 'TypeScript', 'Tailwind CSS v4', 'Gemini AI', 'Netlify Functions'],
+      highlights: [
+        'Motor perceptual OKLCH que genera escalas 50–950, armonías de color, fondos cromáticos y sobrescrituras manuales por modo.',
+        'Auditoría WCAG 2.1 en vivo sobre 9 pares críticos de contraste con reparación automática en un clic y exportación a CSS / Tailwind v4.',
+        'Asistencia con Gemini AI vía Netlify Functions para sugerir paletas desde logotipos o descripciones y evaluar jerarquía visual.',
+      ],
+      links: [
+        {
+          href: 'https://github.com/juankasobe/ChromaColor',
+          title: 'GitHub',
+          label: 'Ver código',
+          ariaLabel: 'Ver repositorio de ChromaColor en GitHub',
+          iconClass: 'bi bi-github whiteIcon icono',
+        },
+        {
+          href: 'https://chromacolor-vbmt.netlify.app',
+          title: 'Demo en vivo',
+          label: 'Ver demo',
+          ariaLabel: 'Abrir aplicación ChromaColor en vivo',
+          iconClass: 'bi bi-box-arrow-up-right whiteIcon icono',
+        },
+      ],
+      toolIcons: [{ src: 'angular.png', alt: 'Angular', width: 48, height: 48 }],
+    },
+    {
+      mediaClass: 'desktop-media',
+      ambientMedia: {
+        videoSrc: 'motion/hero-ambient.mp4',
+        posterSrc: 'motion/hero-poster.webp',
+        width: 1280,
+        height: 720,
+      },
+      images: [
+        {
           src: 'Runbook/Runbook1.webp',
           alt: 'Catálogo público de Runbook con búsqueda, filtros por sección y guías operativas',
           width: 1024,
@@ -320,18 +380,26 @@ export const projectsContent: ProjectsContent = {
           height: 640,
         },
       ],
-      type: 'Angular · Firebase · Web',
+      type: 'Angular · Firebase · Gemini AI',
       status: 'Aplicación web',
       title: 'Runbook',
       summary:
-        'Base de conocimiento operativa de TI y Odoo con búsqueda instantánea, guías paso a paso y panel de administración.',
+        'Base de conocimiento operativa de TI y Odoo con búsqueda instantánea, guías paso a paso y generación de borradores con IA.',
       description:
-        'Aplicación web construida con Angular 19 y Firebase (Cloud Firestore y Auth) bajo arquitectura de puertos y adaptadores. Incluye catálogo público con búsqueda insensible a acentos, guías interactivas con progreso persistente y Admin Studio con modo demo aislado.',
-      role: 'Arquitectura Ports & Adapters en Angular 19, reglas de seguridad en Firestore, tema editorial claro/oscuro y despliegue endurecido en Netlify.',
-      stack: ['Angular 19', 'Firebase Firestore', 'Firebase Auth', 'TypeScript', 'Netlify'],
+        'Aplicación web construida con Angular 19, Firebase (Cloud Firestore y Auth) y Gemini AI bajo arquitectura de puertos y adaptadores. Incluye catálogo público con búsqueda insensible a acentos, guías interactivas con progreso persistente y Admin Studio con generador de guías asistido por IA y modo demo aislado.',
+      role: 'Arquitectura Ports & Adapters en Angular 19, generador de borradores con Gemini AI vía Netlify Functions autenticado con Firebase Auth, reglas de seguridad en Firestore y despliegue endurecido en Netlify.',
+      stack: [
+        'Angular 19',
+        'Firebase Firestore',
+        'Firebase Auth',
+        'Gemini AI',
+        'Netlify Functions',
+        'TypeScript',
+      ],
       highlights: [
         'Catálogo público con búsqueda instantánea, filtros por categoría y etiquetas, y atajos de teclado.',
         'Guías interactivas con checklist persistente, bloques de comandos copiables y tabla de contenidos.',
+        'Generador de guías con Gemini AI vía Netlify Functions a partir de notas de incidencias, logs o capturas de error.',
         'Admin Studio protegido con Google Sign-In, reglas estrictas en Firestore y modo demo local aislado.',
       ],
       links: [
@@ -463,59 +531,6 @@ export const projectsContent: ProjectsContent = {
         },
       ],
       toolIcons: [{ src: 'ionic.png', alt: 'Ionic', width: 48, height: 48 }],
-    },
-    {
-      mediaClass: 'app-media',
-      ambientMedia: {
-        videoSrc: 'motion/finanzas-ambient.mp4',
-        posterSrc: 'motion/finanzas-poster.webp',
-        width: 1280,
-        height: 720,
-      },
-      images: [
-        {
-          src: 'FinanzasApp/FinanzasApp1.webp',
-          alt: 'Dashboard de FinanzasApp con balance, ingresos, gastos y presupuestos',
-          width: 720,
-          height: 1559,
-        },
-        {
-          src: 'FinanzasApp/FinanzasApp2.webp',
-          alt: 'Pantalla de transacciones de FinanzasApp para registrar movimientos',
-          width: 720,
-          height: 1559,
-        },
-        {
-          src: 'FinanzasApp/FinanzasApp3.webp',
-          alt: 'Pantalla de categorías de FinanzasApp con categorías integradas',
-          width: 720,
-          height: 1559,
-        },
-      ],
-      type: 'Kotlin · Jetpack Compose · Android',
-      status: 'Aplicación Android',
-      title: 'FinanzasApp',
-      summary:
-        'Seguimiento financiero local de ingresos, gastos y presupuestos mensuales por categoría.',
-      description:
-        'Aplicación Android offline con Kotlin y Jetpack Compose que mantiene los datos en el dispositivo. Muestra ingresos, gastos, balance neto y transacciones recientes del mes, además del estado de los presupuestos por categoría.',
-      role: 'Arquitectura Android offline-first, interfaz en Jetpack Compose y persistencia local con Room.',
-      stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Android'],
-      highlights: [
-        'Registro local de ingresos y gastos.',
-        'Balance neto y transacciones recientes del mes.',
-        'Presupuestos mensuales por categoría con estados al límite o excedidos.',
-      ],
-      links: [
-        {
-          href: 'https://github.com/juankasobe/finanzasApp',
-          title: 'GitHub',
-          label: 'Ver código',
-          ariaLabel: 'Ver repositorio de FinanzasApp en GitHub',
-          iconClass: 'bi bi-github whiteIcon icono',
-        },
-      ],
-      toolIcons: [],
     },
     {
       mediaClass: 'app-media',

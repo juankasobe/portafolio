@@ -208,13 +208,14 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const projectCards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
-    const runbookCard = projectCards[0];
-    const inventoryCard = projectCards[1];
-    const doneDayCard = projectCards[2];
-    const finanzasAppCard = projectCards[3];
+    const chromaColorCard = projectCards[0];
+    const runbookCard = projectCards[1];
+    const inventoryCard = projectCards[2];
+    const doneDayCard = projectCards[3];
     const domoticaCard = projectCards[4];
 
     expect(projectCards.length).toBe(5);
+    expect(compiled.textContent).not.toContain('FinanzasApp');
     expect(
       projectCards.every(
         (card) =>
@@ -223,12 +224,48 @@ describe('AppComponent', () => {
       )
     ).toBeTrue();
 
+    expect(chromaColorCard?.querySelector('.card-title')?.textContent).toContain('ChromaColor');
+    expect(chromaColorCard?.textContent).toContain('Estudio interactivo de colorimetría OKLCH');
+    expect(chromaColorCard?.textContent).toContain('Angular 22');
+    expect(chromaColorCard?.textContent).toContain('Tailwind CSS v4');
+    expect(chromaColorCard?.textContent).toContain('Gemini AI');
+    expect(chromaColorCard?.textContent).toContain('Netlify Functions');
+    expect(
+      chromaColorCard
+        ?.querySelector('a[aria-label="Ver repositorio de ChromaColor en GitHub"]')
+        ?.getAttribute('href')
+    ).toBe('https://github.com/juankasobe/ChromaColor');
+    expect(
+      chromaColorCard
+        ?.querySelector('a[aria-label="Abrir aplicación ChromaColor en vivo"]')
+        ?.getAttribute('href')
+    ).toBe('https://chromacolor-vbmt.netlify.app');
+    const chromaColorImages = Array.from(
+      chromaColorCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
+    );
+    expect(chromaColorImages.map((image) => image.getAttribute('src'))).toEqual([
+      'ChromaColor/ChromaColor1.webp',
+      'ChromaColor/ChromaColor2.webp',
+      'ChromaColor/ChromaColor3.webp',
+    ]);
+    expect(chromaColorImages.map((image) => image.getAttribute('alt'))).toEqual([
+      'Estudio ChromaColor con vista previa en vivo, resumen de armonía cromática y barra flotante de acciones',
+      'Panel inspector de ChromaColor con motor OKLCH y auditoría de contraste WCAG 2.1 en tiempo real',
+      'Modal de exportación de ChromaColor en modo oscuro con variables CSS OKLCH y opciones para Tailwind v4',
+    ]);
+
     expect(runbookCard?.querySelector('.card-title')?.textContent).toContain('Runbook');
     expect(runbookCard?.textContent).toContain('Base de conocimiento operativa de TI y Odoo');
+    expect(runbookCard?.textContent).toContain('generación de borradores con IA');
     expect(runbookCard?.textContent).toContain('Angular 19');
     expect(runbookCard?.textContent).toContain('Firebase Firestore');
     expect(runbookCard?.textContent).toContain('Firebase Auth');
+    expect(runbookCard?.textContent).toContain('Gemini AI');
+    expect(runbookCard?.textContent).toContain('Netlify Functions');
     expect(runbookCard?.textContent).toContain('Netlify');
+    expect(runbookCard?.textContent).toContain(
+      'Generador de guías con Gemini AI vía Netlify Functions'
+    );
     expect(
       runbookCard
         ?.querySelector('a[aria-label="Ver repositorio de Runbook en GitHub"]')
@@ -277,34 +314,6 @@ describe('AppComponent', () => {
       'Formulario de Control Inventario para registrar nuevos productos',
     ]);
 
-    expect(finanzasAppCard?.querySelector('.card-title')?.textContent).toContain('FinanzasApp');
-    expect(finanzasAppCard?.textContent).toContain('Seguimiento financiero local');
-    expect(finanzasAppCard?.textContent).toContain('Registro local de ingresos y gastos');
-    expect(finanzasAppCard?.textContent).toContain('Balance neto y transacciones recientes del mes');
-    expect(finanzasAppCard?.textContent).toContain(
-      'Presupuestos mensuales por categoría con estados al límite o excedidos'
-    );
-    expect(finanzasAppCard?.textContent).toContain('Jetpack Compose');
-    expect(finanzasAppCard?.textContent).toContain('Room');
-    expect(
-      finanzasAppCard
-        ?.querySelector('a[aria-label="Ver repositorio de FinanzasApp en GitHub"]')
-        ?.getAttribute('href')
-    ).toBe('https://github.com/juankasobe/finanzasApp');
-    const finanzasAppImages = Array.from(
-      finanzasAppCard?.querySelectorAll<HTMLImageElement>('.project-gallery img') ?? []
-    );
-    expect(finanzasAppImages.map((image) => image.getAttribute('src'))).toEqual([
-      'FinanzasApp/FinanzasApp1.webp',
-      'FinanzasApp/FinanzasApp2.webp',
-      'FinanzasApp/FinanzasApp3.webp',
-    ]);
-    expect(finanzasAppImages.map((image) => image.getAttribute('alt'))).toEqual([
-      'Dashboard de FinanzasApp con balance, ingresos, gastos y presupuestos',
-      'Pantalla de transacciones de FinanzasApp para registrar movimientos',
-      'Pantalla de categorías de FinanzasApp con categorías integradas',
-    ]);
-
     expect(doneDayCard?.querySelector('.card-title')?.textContent).toContain('DoneDay');
     expect(doneDayCard?.textContent).toContain('Gestor local de tareas');
     expect(doneDayCard?.textContent).toContain('Progreso visible, prioridades y fechas límite');
@@ -344,16 +353,16 @@ describe('AppComponent', () => {
     expect(imageButtons.length).toBe(14);
     expect(imageButtons[0]?.type).toBe('button');
     expect(imageButtons[0]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 3 de Runbook'
+      'Abrir imagen 1 de 3 de ChromaColor'
     );
     expect(imageButtons[3]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 3 de Control Inventario'
+      'Abrir imagen 1 de 3 de Runbook'
     );
     expect(imageButtons[6]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 4 de DoneDay'
+      'Abrir imagen 1 de 3 de Control Inventario'
     );
-    expect(imageButtons[10]?.getAttribute('aria-label')).toContain(
-      'Abrir imagen 1 de 3 de FinanzasApp'
+    expect(imageButtons[9]?.getAttribute('aria-label')).toContain(
+      'Abrir imagen 1 de 4 de DoneDay'
     );
     expect(imageButtons[13]?.getAttribute('aria-label')).toContain(
       'Abrir imagen 1 de 1 de App de domótica'
