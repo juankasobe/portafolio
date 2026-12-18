@@ -1,142 +1,130 @@
 <section class="projects section-shell" id="proyectos">
-      <div class="section-heading">
-            <p class="section-kicker">{{ projects.kicker }}</p>
-            <h2 class="section-title">{{ projects.title }}</h2>
-      </div>
+  <div class="section-heading">
+    <p class="section-kicker">{{ projects.kicker }}</p>
+    <h2 class="section-title">{{ projects.title }}</h2>
+  </div>
 
-      <div class="projects-toolbar">
-            <p id="projects-carousel-instructions" class="carousel-instructions">
-                  Desplázate horizontalmente o usa los controles para explorar los proyectos.
-            </p>
-            <button
-                  class="motion-toggle"
-                  type="button"
-                  (click)="toggleAmbientMotion()">
-                  <i [class]="ambientPaused() ? 'bi bi-play-fill' : 'bi bi-pause-fill'" aria-hidden="true"></i>
-                  <span>{{ ambientPaused() ? 'Reproducir fondos' : 'Pausar fondos' }}</span>
-            </button>
-      </div>
+  <div class="projects-toolbar">
+    <div class="projects-filters" role="group" aria-label="Filtrar proyectos por categoría">
+      @for (filter of filters; track filter.id) {
+        <button
+          class="filter-chip"
+          type="button"
+          [class.is-active]="selectedFilter() === filter.id"
+          [attr.aria-pressed]="selectedFilter() === filter.id"
+          (click)="selectFilter(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+  </div>
 
-      <div class="projects-carousel-shell reveal-on-scroll">
-      <div class="projects-carousel-controls" role="group" aria-label="Controles del carrusel de proyectos">
-            <button
-                  class="carousel-arrow"
-                  type="button"
-                  aria-label="Mostrar proyecto anterior"
-                  aria-controls="projects-carousel"
-                  title="Mostrar proyecto anterior"
-                  [disabled]="currentProjectIndex() === 0"
-                  (click)="moveProject(-1)">
-                  <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            </button>
-            <button
-                  class="carousel-arrow"
-                  type="button"
-                  aria-label="Mostrar proyecto siguiente"
-                  aria-controls="projects-carousel"
-                  title="Mostrar proyecto siguiente"
-                  [disabled]="carouselAtEnd() || currentProjectIndex() === projects.items.length - 1"
-                  (click)="moveProject(1)">
-                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </button>
-      </div>
+  <ol
+    class="projects-bento-grid reveal-on-scroll"
+    [class.is-filtered]="selectedFilter() !== 'all'"
+    aria-label="Proyectos destacados"
+  >
+    @for (project of filteredProjects(); track project.title) {
+      <li
+        class="project-bento-item"
+        [id]="'project-' + $index"
+        [attr.data-slot]="$index"
+        [attr.data-category]="project.category"
+      >
+        <article
+          class="card project-card bento-tile card-hover"
+          [attr.aria-label]="'Proyecto ' + ($index + 1) + ' de ' + filteredProjects().length + ': ' + project.title"
+        >
+          <div class="bento-chrome" aria-hidden="true">
+            <span class="bento-dots">
+              <span class="bento-dot bento-dot--primary"></span>
+              <span class="bento-dot bento-dot--secondary"></span>
+              <span class="bento-dot bento-dot--amber"></span>
+            </span>
+            <span class="bento-chrome-label">PRJ_0{{ $index + 1 }} // {{ project.status }}</span>
+          </div>
 
-      <div
-            id="projects-carousel"
-            #projectsCarousel
-            class="projects-carousel"
-            role="region"
-            aria-roledescription="carrusel"
-            aria-label="Carrusel de proyectos"
-            aria-describedby="projects-carousel-instructions"
-            aria-live="off"
-            tabindex="0"
-            (keydown)="onCarouselKeydown($event)">
-            <ol class="projects-track">
-                  @for (project of projects.items; track project.title) {
-                  <li #projectSlide class="project-slide" [id]="'project-' + $index">
-                  <article
-                        class="card project-card card-hover"
-                        aria-roledescription="diapositiva"
-                        [attr.aria-label]="'Proyecto ' + ($index + 1) + ' de ' + projects.items.length + ': ' + project.title">
-                  <div
-                        class="project-media {{ project.mediaClass }}"
-                        [class.project-gallery]="project.images.length > 1">
-                        @if (project.ambientMedia; as media) {
-                              <div class="ambient-layer project-ambient-layer" aria-hidden="true">
-                                    <div class="ambient-poster" [style.background-image]="'url(' + media.posterSrc + ')'"></div>
-                                    <video
-                                          class="ambient-video project-ambient-video"
-                                          [appAmbientVideo]="media.videoSrc"
-                                          [ambientLazy]="true"
-                                          [ambientPaused]="ambientPaused()"
-                                          [poster]="media.posterSrc"
-                                          [width]="media.width"
-                                          [height]="media.height"
-                                          [attr.loading]="'lazy'"
-                                          preload="none"
-                                          muted
-                                          loop
-                                          playsinline
-                                    ></video>
-                              </div>
-                        }
-                        @for (image of project.images; track image.src) {
-                              <button
-                                    class="project-image-button"
-                                    type="button"
-                                    [attr.aria-label]="'Abrir imagen ' + ($index + 1) + ' de ' + project.images.length + ' de ' + project.title + ': ' + image.alt"
-                                    (click)="projectLightbox.open(project, $index)">
-                                    <img [src]="image.src" [class]="image.className ?? ''" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" decoding="async">
-                              </button>
-                        }
-                  </div>
-                  <div class="card-body">
-                        <div class="project-meta">
-                              <span class="project-type">{{ project.type }}</span>
-                              <span class="project-status">{{ project.status }}</span>
-                        </div>
-                        <h3 class="card-title">{{ project.title }}</h3>
-                        <p class="project-summary">{{ project.summary }}</p>
-                        <p class="card-text">{{ project.description }}</p>
+          <div class="project-media {{ project.mediaClass }}" [class.project-gallery]="project.images.length > 1">
+            @for (image of project.images; track image.src) {
+              <button
+                class="project-image-button"
+                type="button"
+                [attr.aria-label]="'Abrir imagen ' + ($index + 1) + ' de ' + project.images.length + ' de ' + project.title + ': ' + image.alt"
+                (click)="projectLightbox.open(project, $index)"
+              >
+                <img
+                  [src]="image.src"
+                  [class]="image.className ?? ''"
+                  [alt]="image.alt"
+                  [width]="image.width"
+                  [height]="image.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            }
+          </div>
 
-                        @if (project.role) {
-                              <div class="project-detail">
-                                    <span class="detail-label">Rol</span>
-                                    <p>{{ project.role }}</p>
-                              </div>
-                        }
+          <div class="card-body">
+            <div class="project-meta">
+              <span class="project-type">{{ project.type }}</span>
+              <span class="project-status">{{ project.status }}</span>
+            </div>
+            <h3 class="card-title">{{ project.title }}</h3>
+            <p class="project-summary">{{ project.summary }}</p>
+            <p class="card-text">{{ project.description }}</p>
 
-                        <div class="project-stack">
-                              @for (technology of project.stack; track technology) {
-                                    <span class="stack-badge">{{ technology }}</span>
-                              }
-                        </div>
+            @if (project.role) {
+              <div class="project-detail">
+                <span class="detail-label">Rol</span>
+                <p>{{ project.role }}</p>
+              </div>
+            }
 
-                        <ul class="project-highlights">
-                              @for (highlight of project.highlights; track highlight) {
-                                    <li>{{ highlight }}</li>
-                              }
-                        </ul>
+            <div class="project-stack">
+              @for (technology of project.stack; track technology) {
+                <span class="stack-badge">{{ technology }}</span>
+              }
+            </div>
 
-                        <div class="project-links">
-                              @for (link of project.links; track link.href) {
-                                    <a class="project-link-pill" [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noopener noreferrer">
-                                          <i [class]="link.iconClass" aria-hidden="true"></i>
-                                          <span>{{ link.label }}</span>
-                                    </a>
-                              }
-                              @for (icon of project.toolIcons; track icon.src) {
-                                    <img [src]="icon.src" [alt]="icon.alt" [width]="icon.width" [height]="icon.height" loading="lazy" decoding="async" class="icoPersonal" />
-                              }
-                        </div>
-                  </div>
-            </article>
-                  </li>
-                  }
-            </ol>
-      </div>
-      </div>
+            <ul class="project-highlights">
+              @for (highlight of project.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+
+            <div class="project-links">
+              @for (link of project.links; track link.href) {
+                <a
+                  class="project-link-pill"
+                  [href]="link.href"
+                  target="_blank"
+                  [title]="link.title"
+                  [attr.aria-label]="link.ariaLabel"
+                  rel="noopener noreferrer"
+                >
+                  <i [class]="link.iconClass" aria-hidden="true"></i>
+                  <span>{{ link.label }}</span>
+                </a>
+              }
+              @for (icon of project.toolIcons; track icon.src) {
+                <img
+                  [src]="icon.src"
+                  [alt]="icon.alt"
+                  [width]="icon.width"
+                  [height]="icon.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="icoPersonal"
+                />
+              }
+            </div>
+          </div>
+        </article>
+      </li>
+    }
+  </ol>
 </section>
 
 <app-project-lightbox #projectLightbox></app-project-lightbox>

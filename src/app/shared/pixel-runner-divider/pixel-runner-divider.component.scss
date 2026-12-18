@@ -1,0 +1,239 @@
+:host {
+  display: block;
+}
+
+.pixel-divider {
+  position: relative;
+  width: min(1120px, calc(100% - (var(--page-gutter) * 2)));
+  height: 56px;
+  margin-inline: auto;
+  overflow: hidden;
+  container-type: inline-size;
+  border-bottom: var(--retro-border-w) solid var(--line-subtle);
+}
+
+.pixel-ground-ticks {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  opacity: 0.45;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cc-primary) 0 4px,
+    transparent 4px 28px
+  );
+}
+
+.pixel-obstacle,
+.pixel-collectible {
+  position: absolute;
+  display: block;
+}
+
+.pixel-obstacle {
+  bottom: 0;
+}
+
+.pixel-obstacle--1,
+.pixel-collectible--1 {
+  left: 32%;
+}
+
+.pixel-obstacle--2,
+.pixel-collectible--2 {
+  left: 72%;
+}
+
+.pixel-collectible {
+  bottom: 28px;
+}
+
+.pixel-collectible--1 {
+  animation: collectible-1 11s linear infinite;
+}
+
+.pixel-collectible--2 {
+  animation: collectible-2 11s linear infinite;
+}
+
+.runner-mover {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  will-change: transform;
+  animation: runner-x 11s linear infinite;
+}
+
+.runner-jump {
+  position: relative;
+  will-change: transform;
+  animation: runner-jump 11s linear infinite;
+}
+
+.runner-sprite {
+  display: block;
+}
+
+.runner-dust {
+  position: absolute;
+  left: -6px;
+  bottom: 1px;
+  width: 3px;
+  height: 3px;
+  background: var(--cc-neutral-400);
+  box-shadow: -5px -2px 0 color-mix(in srgb, var(--cc-primary) 65%, transparent);
+  animation: dust-puff 0.26s steps(2, end) infinite;
+}
+
+.runner-frame--a {
+  animation: frame-a 0.26s steps(1, end) infinite;
+}
+
+.runner-frame--b {
+  opacity: 0;
+  animation: frame-b 0.26s steps(1, end) infinite;
+}
+
+@keyframes runner-x {
+  0% {
+    transform: translateX(-44px);
+  }
+  100% {
+    transform: translateX(calc(100cqi + 44px));
+  }
+}
+
+@keyframes runner-jump {
+  0%,
+  26%,
+  38%,
+  66%,
+  78%,
+  100% {
+    transform: translateY(0);
+  }
+  29%,
+  35% {
+    transform: translateY(-16px);
+  }
+  32% {
+    transform: translateY(-24px);
+  }
+  69%,
+  75% {
+    transform: translateY(-16px);
+  }
+  72% {
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes frame-a {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes frame-b {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dust-puff {
+  0% {
+    opacity: 0.85;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes collectible-1 {
+  0%,
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  15% {
+    transform: translateY(-3px);
+  }
+  33% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  37%,
+  95% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes collectible-2 {
+  0%,
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-3px);
+  }
+  73% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  77%,
+  95% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner-mover,
+  .runner-jump,
+  .runner-frame--a,
+  .runner-frame--b,
+  .pixel-collectible--1,
+  .pixel-collectible--2,
+  .runner-dust {
+    animation: none;
+  }
+
+  .runner-mover {
+    transform: translateX(14cqi);
+  }
+
+  .runner-frame--a {
+    opacity: 1;
+  }
+
+  .runner-frame--b {
+    opacity: 0;
+  }
+
+  .runner-dust {
+    display: none;
+  }
+}

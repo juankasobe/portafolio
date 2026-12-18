@@ -1,0 +1,75 @@
+<div class="hero-terminal bento-tile" role="region" aria-label="Terminal interactiva del perfil">
+  <div class="bento-chrome" aria-hidden="true">
+    <span class="bento-dots">
+      <span class="bento-dot bento-dot--primary"></span>
+      <span class="bento-dot bento-dot--secondary"></span>
+      <span class="bento-dot bento-dot--amber"></span>
+    </span>
+    <span class="bento-chrome-label">TERMINAL.SH // INTERACTIVE</span>
+  </div>
+
+  <div class="terminal-body">
+    <div class="terminal-commands" role="group" aria-label="Comandos rápidos de terminal">
+      @for (cmd of quickCommands; track cmd) {
+        <button
+          type="button"
+          class="terminal-cmd-chip"
+          [class.is-active]="lastCommand() === cmd"
+          (click)="runCommand(cmd)"
+        >
+          {{ cmd }}
+        </button>
+      }
+    </div>
+
+    <div #terminalOutput class="terminal-output" aria-live="polite" aria-atomic="false">
+      @for (entry of entries(); track entry.id) {
+        <div class="terminal-entry">
+          @if (entry.command) {
+            <p class="terminal-cmd-line">
+              <span class="terminal-prompt-symbol" aria-hidden="true">$</span>
+              <span>{{ entry.command }}</span>
+            </p>
+          }
+          @for (line of entry.lines; track $index) {
+            <p
+              class="terminal-response"
+              [class.is-error]="entry.tone === 'error'"
+              [class.is-accent]="entry.tone === 'accent'"
+            >
+              {{ line }}
+            </p>
+          }
+          @if (entry.link; as link) {
+            <a
+              class="terminal-inline-link"
+              [href]="link.href"
+              [attr.download]="link.download ?? null"
+            >
+              {{ link.label }}
+            </a>
+          }
+        </div>
+      }
+    </div>
+
+    <form class="terminal-prompt" (submit)="onSubmit($event)">
+      <label class="visually-hidden" for="hero-terminal-input">Ejecutar comando de terminal</label>
+      <span class="terminal-prompt-symbol terminal-host" aria-hidden="true">juank&#64;bento:~$</span>
+      <input
+        #terminalInput
+        id="hero-terminal-input"
+        class="terminal-input"
+        type="text"
+        [value]="commandInput()"
+        (input)="onInput($event)"
+        placeholder="Escribe help, stack, proyectos..."
+        autocomplete="off"
+        spellcheck="false"
+        autocapitalize="off"
+      />
+      <span class="terminal-cursor" aria-hidden="true"></span>
+      <button class="terminal-run-btn" type="submit" aria-label="Ejecutar comando">Run</button>
+    </form>
+  </div>
+</div>

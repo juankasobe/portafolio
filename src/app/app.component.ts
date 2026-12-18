@@ -6,6 +6,7 @@ import { HomeComponent } from './components/home/home.component';
 import { ExperienciaComponent } from './components/experiencia/experiencia.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { PixelRunnerDividerComponent } from './shared/pixel-runner-divider/pixel-runner-divider.component';
 
 @Component({
   selector: 'app-root',
@@ -16,7 +17,8 @@ import { FooterComponent } from './components/footer/footer.component';
     HomeComponent,
     ExperienciaComponent,
     ContactComponent,
-    FooterComponent
+    FooterComponent,
+    PixelRunnerDividerComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

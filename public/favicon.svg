@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Portafolio Juan Soberón">
-  <rect width="64" height="64" rx="16" fill="#111827"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">JS</text>
+  <rect width="64" height="64" rx="16" fill="#101412"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#3ab684" stroke-opacity="0.65" stroke-width="2"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f5f8f6" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">JS</text>
 </svg>

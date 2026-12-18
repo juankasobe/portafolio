@@ -1,62 +1,87 @@
 <section class="hero section-shell" id="home">
-    <div class="hero-ambient" aria-hidden="true">
-        <div class="ambient-layer hero-ambient-layer">
-            <div class="ambient-poster" [style.background-image]="'url(' + hero.ambientMedia.posterSrc + ')'"></div>
-            <video
-                class="ambient-video"
-                [appAmbientVideo]="hero.ambientMedia.videoSrc"
-                [ambientLazy]="false"
-                [ambientPaused]="backgroundPaused()"
-                [poster]="hero.ambientMedia.posterSrc"
-                [width]="hero.ambientMedia.width"
-                [height]="hero.ambientMedia.height"
-                preload="metadata"
-                muted
-                loop
-                playsinline
-            ></video>
+  <div class="hero-grid">
+    <div class="hero-copy bento-tile">
+      <div class="bento-chrome" aria-hidden="true">
+        <span class="bento-dots">
+          <span class="bento-dot bento-dot--primary"></span>
+          <span class="bento-dot bento-dot--secondary"></span>
+          <span class="bento-dot bento-dot--amber"></span>
+        </span>
+        <span class="bento-chrome-label">PROFILE.SYS // AMBATO_EC</span>
+      </div>
+
+      <div class="hero-copy-body">
+        <p class="section-kicker">
+          {{ hero.greeting }}
+          <img
+            [src]="hero.greetingIcon.src"
+            [alt]="hero.greetingIcon.alt"
+            [width]="hero.greetingIcon.width"
+            [height]="hero.greetingIcon.height"
+            class="icoPersonal greeting-icon"
+          />
+          soy
+        </p>
+        <h1>{{ hero.name }}</h1>
+        <p class="hero-headline">{{ hero.headline }}</p>
+        <p class="hero-text">{{ hero.description }}</p>
+
+        <div class="hero-actions">
+          <a class="primary-action" [download]="hero.cv.download" [href]="hero.cv.href" [title]="hero.cv.title">
+            <i class="bi bi-download" aria-hidden="true"></i>
+            <span>{{ hero.cv.label }}</span>
+          </a>
+          @for (link of hero.socialLinks; track link.href) {
+            <a
+              class="social-link"
+              [href]="link.href"
+              target="_blank"
+              [title]="link.title"
+              [attr.aria-label]="link.ariaLabel"
+              rel="noopener noreferrer"
+            >
+              <i [class]="link.iconClass" aria-hidden="true"></i>
+            </a>
+          }
         </div>
+      </div>
     </div>
 
-    <div class="hero-grid">
-        <div class="hero-photo-wrap">
-            <img [src]="hero.photo.src" [alt]="hero.photo.alt" [width]="hero.photo.width" [height]="hero.photo.height" fetchpriority="high" class="imgPersonal" />
-            <div class="hero-badge">{{ hero.badge }}</div>
-        </div>
-        <div class="hero-copy">
-            <p class="section-kicker">
-                {{ hero.greeting }} <img [src]="hero.greetingIcon.src" [alt]="hero.greetingIcon.alt" [width]="hero.greetingIcon.width" [height]="hero.greetingIcon.height" class="icoPersonal greeting-icon" /> soy
-            </p>
-            <h1>{{ hero.name }}</h1>
-            <p class="hero-headline">{{ hero.headline }}</p>
-            <p class="hero-text">
-                {{ hero.description }}
-            </p>
-            <div class="hero-actions">
-                <a class="primary-action" [download]="hero.cv.download" [href]="hero.cv.href" [title]="hero.cv.title">
-                    {{ hero.cv.label }}
-                </a>
-                @for (link of hero.socialLinks; track link.href) {
-                    <a class="social-link" [href]="link.href" target="_blank" [title]="link.title" [attr.aria-label]="link.ariaLabel" rel="noopener noreferrer">
-                        <i [class]="link.iconClass" aria-hidden="true"></i>
-                    </a>
-                }
-            </div>
-            <div class="hero-metrics">
-                @for (metric of hero.focusMetrics; track metric) {
-                    <span>{{ metric }}</span>
-                }
-            </div>
-            <div class="hero-motion-row">
-                <button
-                    class="motion-toggle"
-                    type="button"
-                    (click)="toggleBackgroundMotion()"
-                >
-                    <i [class]="backgroundPaused() ? 'bi bi-play-fill' : 'bi bi-pause-fill'" aria-hidden="true"></i>
-                    <span>{{ backgroundPaused() ? 'Reproducir fondo' : 'Pausar fondo' }}</span>
-                </button>
-            </div>
-        </div>
+    <div class="hero-photo-wrap bento-tile">
+      <div class="bento-chrome" aria-hidden="true">
+        <span class="bento-dots">
+          <span class="bento-dot bento-dot--primary"></span>
+          <span class="bento-dot bento-dot--amber"></span>
+        </span>
+        <span class="bento-chrome-label">AVATAR.IMG</span>
+      </div>
+
+      <div class="hero-photo-frame">
+        <img
+          [src]="hero.photo.src"
+          [alt]="hero.photo.alt"
+          [width]="hero.photo.width"
+          [height]="hero.photo.height"
+          fetchpriority="high"
+          class="imgPersonal"
+        />
+      </div>
+
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span>{{ hero.badge }}</span>
+      </div>
     </div>
+
+    <app-hero-terminal class="hero-terminal-slot"></app-hero-terminal>
+
+    <div class="hero-metrics">
+      @for (metric of hero.focusMetrics; track metric) {
+        <div class="hero-metric-tile bento-tile">
+          <span class="hero-metric-index" aria-hidden="true">0{{ $index + 1 }}</span>
+          <span class="hero-metric-label">{{ metric }}</span>
+        </div>
+      }
+    </div>
+  </div>
 </section>

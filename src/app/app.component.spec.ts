@@ -168,39 +168,35 @@ describe('AppComponent', () => {
     expect(projectLink?.getAttribute('href')).toBe('https://github.com/juankasobe/smartHome');
   });
 
-  it('should render projects in an accessible manually controlled carousel', () => {
+  it('should render projects in an accessible Bento grid with category filters', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    const carousel = compiled.querySelector<HTMLElement>('.projects-carousel');
-    const slides = Array.from(compiled.querySelectorAll<HTMLElement>('.project-slide'));
-    const controls = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.carousel-arrow'));
-    const carouselShell = compiled.querySelector('.projects-carousel-shell');
-
-    expect(carousel).not.toBeNull();
-    expect(carouselShell?.querySelector('.projects-carousel')).toBe(carousel);
-    expect(carouselShell?.querySelector('.projects-carousel-controls')).not.toBeNull();
-    expect(carousel?.getAttribute('role')).toBe('region');
-    expect(carousel?.getAttribute('aria-roledescription')).toBe('carrusel');
-    expect(carousel?.getAttribute('aria-label')).toBe('Carrusel de proyectos');
-    expect(carousel?.getAttribute('aria-describedby')).toBe('projects-carousel-instructions');
-    expect(carousel?.getAttribute('aria-live')).toBe('off');
-    expect(carousel?.getAttribute('tabindex')).toBe('0');
-    expect(compiled.querySelector('.projects-track')?.tagName).toBe('OL');
-    expect(slides.length).toBe(5);
-    expect(slides[0]?.getAttribute('id')).toBe('project-0');
-    expect(slides[0]?.querySelector('article')?.getAttribute('aria-roledescription')).toBe(
-      'diapositiva'
+    const bentoGrid = compiled.querySelector<HTMLElement>('ol.projects-bento-grid');
+    const items = Array.from(compiled.querySelectorAll<HTMLElement>('.project-bento-item'));
+    const filterGroup = compiled.querySelector<HTMLElement>('.projects-filters');
+    const filterButtons = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('.projects-filters .filter-chip')
     );
-    expect(compiled.querySelector('.projects-pagination')).toBeNull();
-    expect(compiled.querySelectorAll('a.carousel-control').length).toBe(0);
-    expect(controls.length).toBe(2);
-    expect(controls[0]?.getAttribute('type')).toBe('button');
-    expect(controls[0]?.getAttribute('aria-label')).toBe('Mostrar proyecto anterior');
-    expect(controls[0]?.disabled).toBeTrue();
-    expect(controls[1]?.getAttribute('type')).toBe('button');
-    expect(controls[1]?.getAttribute('aria-label')).toBe('Mostrar proyecto siguiente');
-    expect(controls[1]?.disabled).toBeFalse();
+
+    expect(bentoGrid).not.toBeNull();
+    expect(bentoGrid?.getAttribute('aria-label')).toBe('Proyectos destacados');
+    expect(items.length).toBe(5);
+    expect(items[0]?.getAttribute('id')).toBe('project-0');
+    expect(filterGroup?.getAttribute('role')).toBe('group');
+    expect(filterGroup?.getAttribute('aria-label')).toBe('Filtrar proyectos por categoría');
+    expect(filterButtons.map((button) => button.textContent?.trim())).toEqual([
+      'Todos',
+      'Web',
+      'Escritorio',
+      'Móvil',
+    ]);
+    expect(filterButtons[0]?.getAttribute('aria-pressed')).toBe('true');
+
+    filterButtons[1]?.click();
+    fixture.detectChanges();
+    expect(filterButtons[1]?.getAttribute('aria-pressed')).toBe('true');
+    expect(compiled.querySelectorAll('.project-card').length).toBe(2);
   });
 
   it('should render the verified desktop and Android project details and public repositories', () => {
@@ -621,26 +617,31 @@ describe('AppComponent', () => {
     );
   });
 
-  it('should render the hero ambient video with poster, pause control, and scroll progress indicator', () => {
-    const { fixture, compiled } = renderPortfolio();
+  it('should render the scroll progress indicator without ambient videos or pause controls', () => {
+    const { compiled } = renderPortfolio();
     const scrollProgress = compiled.querySelector<HTMLElement>('.scroll-progress');
-    const heroVideo = compiled.querySelector<HTMLVideoElement>('#home .hero-ambient video');
-    const motionToggle = compiled.querySelector<HTMLButtonElement>('#home .motion-toggle');
 
     expect(scrollProgress?.getAttribute('aria-hidden')).toBe('true');
-    expect(heroVideo).not.toBeNull();
-    expect(heroVideo?.getAttribute('loading')).toBeNull();
-    expect(heroVideo?.getAttribute('width')).toBe('1280');
-    expect(heroVideo?.getAttribute('height')).toBe('720');
-    expect(heroVideo?.getAttribute('poster')).toBe('motion/hero-poster.webp');
-    expect(heroVideo?.muted).toBeTrue();
-    expect(heroVideo?.loop).toBeTrue();
-    expect(heroVideo?.playsInline).toBeTrue();
+    expect(compiled.querySelectorAll('video').length).toBe(0);
+    expect(compiled.querySelectorAll('.motion-toggle').length).toBe(0);
+  });
 
-    expect(motionToggle?.textContent).toContain('Pausar fondo');
-    motionToggle?.click();
+  it('should render an interactive terminal in the hero without extra h1 or mailto links', () => {
+    const { fixture, compiled } = renderPortfolio();
+    const terminal = compiled.querySelector<HTMLElement>('#home app-hero-terminal');
+    const stackButton = Array.from(
+      terminal?.querySelectorAll<HTMLButtonElement>('.terminal-cmd-chip') ?? []
+    ).find((button) => button.textContent?.trim() === 'stack');
+
+    expect(terminal).not.toBeNull();
+    expect(stackButton).toBeDefined();
+
+    stackButton?.click();
     fixture.detectChanges();
-    expect(motionToggle?.textContent).toContain('Reproducir fondo');
+
+    expect(terminal?.querySelector('.terminal-output')?.textContent).toContain('Angular');
+    expect(compiled.querySelectorAll('main h1').length).toBe(1);
+    expect(compiled.querySelectorAll('a[href^="mailto:"]').length).toBe(0);
   });
 
   it('should copy the contact email via button without mailto links', async () => {

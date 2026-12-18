@@ -25,13 +25,6 @@ export interface NavbarContent {
   readonly links: readonly NavbarLink[];
 }
 
-export interface AmbientMedia {
-  readonly videoSrc: string;
-  readonly posterSrc: string;
-  readonly width: number;
-  readonly height: number;
-}
-
 export interface HeroContent {
   readonly greeting: string;
   readonly greetingIcon: {
@@ -49,7 +42,6 @@ export interface HeroContent {
     readonly width: number;
     readonly height: number;
   };
-  readonly ambientMedia: AmbientMedia;
   readonly badge: string;
   readonly cv: {
     readonly href: string;
@@ -110,9 +102,11 @@ export interface ProjectImage {
   readonly className?: string;
 }
 
+export type ProjectCategory = 'web' | 'desktop' | 'mobile';
+
 export interface PortfolioProject {
+  readonly category: ProjectCategory;
   readonly mediaClass: string;
-  readonly ambientMedia?: AmbientMedia;
   readonly images: readonly ProjectImage[];
   readonly type: string;
   readonly status: string;
@@ -196,12 +190,6 @@ export const heroContent: HeroContent = {
     alt: 'Foto de Juan Carlos Soberón',
     width: 666,
     height: 712,
-  },
-  ambientMedia: {
-    videoSrc: 'motion/hero-ambient.mp4',
-    posterSrc: 'motion/hero-poster.webp',
-    width: 1280,
-    height: 720,
   },
   badge: 'Angular · Ionic · Odoo · SQL',
   cv: {
@@ -293,13 +281,8 @@ export const projectsContent: ProjectsContent = {
   title: 'Proyectos',
   items: [
     {
+      category: 'web',
       mediaClass: 'desktop-media',
-      ambientMedia: {
-        videoSrc: 'motion/hero-ambient.mp4',
-        posterSrc: 'motion/hero-poster.webp',
-        width: 1280,
-        height: 720,
-      },
       images: [
         {
           src: 'ChromaColor/ChromaColor1.webp',
@@ -353,13 +336,8 @@ export const projectsContent: ProjectsContent = {
       toolIcons: [{ src: 'angular.png', alt: 'Angular', width: 48, height: 48 }],
     },
     {
+      category: 'web',
       mediaClass: 'desktop-media',
-      ambientMedia: {
-        videoSrc: 'motion/hero-ambient.mp4',
-        posterSrc: 'motion/hero-poster.webp',
-        width: 1280,
-        height: 720,
-      },
       images: [
         {
           src: 'Runbook/Runbook1.webp',
@@ -421,13 +399,8 @@ export const projectsContent: ProjectsContent = {
       toolIcons: [{ src: 'angular.png', alt: 'Angular', width: 48, height: 48 }],
     },
     {
+      category: 'desktop',
       mediaClass: 'desktop-media',
-      ambientMedia: {
-        videoSrc: 'motion/hero-ambient.mp4',
-        posterSrc: 'motion/hero-poster.webp',
-        width: 1280,
-        height: 720,
-      },
       images: [
         {
           src: 'ControlInventario/ControlInventario1.webp',
@@ -474,13 +447,8 @@ export const projectsContent: ProjectsContent = {
       toolIcons: [{ src: 'angular.png', alt: 'Angular', width: 48, height: 48 }],
     },
     {
+      category: 'mobile',
       mediaClass: 'app-media',
-      ambientMedia: {
-        videoSrc: 'motion/todoapp-ambient.mp4',
-        posterSrc: 'motion/todoapp-poster.webp',
-        width: 1280,
-        height: 720,
-      },
       images: [
         {
           src: 'DoneDay/DoneDay1.webp',
@@ -533,13 +501,8 @@ export const projectsContent: ProjectsContent = {
       toolIcons: [{ src: 'ionic.png', alt: 'Ionic', width: 48, height: 48 }],
     },
     {
+      category: 'mobile',
       mediaClass: 'app-media',
-      ambientMedia: {
-        videoSrc: 'motion/domotica-ambient.mp4',
-        posterSrc: 'motion/domotica-poster.webp',
-        width: 1280,
-        height: 720,
-      },
       images: [
         {
           src: 'app.webp',
